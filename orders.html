@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — KALEEZi</title>
+  <meta name="description" content="View your KALEEZi order history and track your deliveries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="announcement-bar" id="announcementBar">FREE DELIVERY ON ORDERS ABOVE RS. 5,000 &nbsp;•&nbsp; CASH ON DELIVERY AVAILABLE</div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">KALEEZ<span>i</span></a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="profile.html" class="nav-icon-btn" id="profileNavBtn" title="Profile">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="cart.html" class="nav-icon-btn">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge hidden" id="cartBadgeCount">0</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="shop.html">Shop</a>
+  <a href="profile.html">Profile</a><a href="cart.html">Cart</a>
+</div>
+<div id="cartDrawer" style="display:none;"></div>
+<div id="cartOverlay" style="display:none;"></div>
+
+<div class="page-header">
+  <h1 class="page-header-title">MY ORDERS</h1>
+</div>
+
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="account-grid">
+
+      <!-- Sidebar -->
+      <div class="account-sidebar">
+        <div class="account-sidebar-user">
+          <div class="account-avatar" id="userAvatar">K</div>
+          <div class="account-name" id="userName">—</div>
+          <div class="account-email" id="userEmail">—</div>
+        </div>
+        <nav class="account-nav">
+          <a href="profile.html" class="account-nav-link">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Profile
+          </a>
+          <a href="orders.html" class="account-nav-link active">
+            <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            My Orders
+          </a>
+          <button class="account-nav-link" onclick="if(confirm('Sign out?'))logout()" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;color:var(--error);">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </button>
+        </nav>
+      </div>
+
+      <!-- Orders List -->
+      <div>
+        <div class="account-card">
+          <div class="account-card-header" style="justify-content:space-between;display:flex;align-items:center;">
+            <h2 class="account-card-title">ORDER HISTORY</h2>
+            <span id="orderCountBadge" style="font-size:11px;color:var(--grey);letter-spacing:1px;"></span>
+          </div>
+          <div class="account-card-body">
+
+            <!-- Empty -->
+            <div id="ordersEmpty" style="display:none;text-align:center;padding:48px 20px;">
+              <div style="font-size:3rem;opacity:0.15;margin-bottom:16px;">📦</div>
+              <div style="font-family:'Bebas Neue',cursive;font-size:1.8rem;letter-spacing:3px;margin-bottom:10px;">NO ORDERS YET</div>
+              <p style="font-size:13px;color:var(--grey);margin-bottom:24px;">Time to grab your first drop!</p>
+              <a href="shop.html" class="btn btn-primary">SHOP NOW</a>
+            </div>
+
+            <!-- Orders list -->
+            <div id="ordersList"></div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Order Detail Modal -->
+<div id="orderModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(6px);">
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:1;">
+      <h3 style="font-family:'Bebas Neue',cursive;font-size:1.25rem;letter-spacing:2px;">ORDER DETAILS</h3>
+      <button onclick="closeOrderModal()" style="width:32px;height:32px;background:transparent;border:1px solid var(--border);border-radius:50%;color:var(--grey);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--grey)'">✕</button>
+    </div>
+    <div id="orderModalBody" style="padding:24px;"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <p class="footer-copy">© 2024 <span>KALEEZi</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+(function () {
+  if (!isLoggedIn()) { window.location.href = 'login.html?redirect=orders.html'; return; }
+
+  const settings = getSiteSettings();
+  document.getElementById('announcementBar').textContent = settings.announcementText;
+
+  const user = getCurrentUser();
+  if (user) {
+    const initials = user.name ? user.name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase() : 'K';
+    document.getElementById('userAvatar').textContent = initials;
+    document.getElementById('userName').textContent = user.name || '—';
+    document.getElementById('userEmail').textContent = user.email || '—';
+  }
+
+  function statusClass(s) {
+    const map = { pending:'status-pending', processing:'status-processing', shipped:'status-shipped', delivered:'status-delivered', cancelled:'status-cancelled' };
+    return map[s] || 'status-pending';
+  }
+
+  function statusLabel(s) {
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Pending';
+  }
+
+  async function loadOrders() {
+    const result = await api.get('/api/orders');
+    const orders = (result.orders || []).reverse();
+
+    document.getElementById('orderCountBadge').textContent = `${orders.length} order${orders.length !== 1 ? 's' : ''}`;
+
+    if (orders.length === 0) {
+      document.getElementById('ordersEmpty').style.display = 'block';
+      document.getElementById('ordersList').style.display = 'none';
+      return;
+    }
+
+    document.getElementById('ordersEmpty').style.display = 'none';
+    document.getElementById('ordersList').innerHTML = orders.map(order => {
+      const items = order.items || [];
+      const previewImgs = items.slice(0, 3).map(i =>
+        `<img src="${i.image}" alt="${i.name}" class="order-item-thumb">`
+      ).join('');
+      const extra = items.length > 3 ? `<span class="order-more-items">+${items.length - 3} more</span>` : '';
+      const date = new Date(order.createdAt).toLocaleDateString('en-LK', { year:'numeric', month:'short', day:'numeric' });
+
+      return `
+        <div class="order-card" onclick="viewOrder('${order.id}')">
+          <div class="order-card-header">
+            <div>
+              <div class="order-id">${order.id}</div>
+              <div class="order-date">${date}</div>
+            </div>
+            <span class="status-pill ${statusClass(order.status)}">${statusLabel(order.status)}</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div class="order-items-preview">${previewImgs}${extra}</div>
+            <div class="order-card-total">${formatPrice(order.total)}</div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  window.viewOrder = async function (orderId) {
+    const result = await api.get(`/api/orders/${orderId}`);
+    if (result.error) { showToast(result.error, 'error'); return; }
+    const o = result.order;
+    const modal = document.getElementById('orderModal');
+    const body = document.getElementById('orderModalBody');
+    const date = new Date(o.createdAt).toLocaleDateString('en-LK', { year:'numeric', month:'long', day:'numeric' });
+
+    body.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-size:11px;color:var(--grey);letter-spacing:1px;margin-bottom:4px;">ORDER ID</div>
+          <div style="font-weight:700;font-size:15px;letter-spacing:1px;">${o.id}</div>
+        </div>
+        <span class="status-pill ${statusClass(o.status)}" style="font-size:11px;">${statusLabel(o.status)}</span>
+      </div>
+      <div style="font-size:11px;color:var(--grey);margin-bottom:20px;">Placed on ${date}</div>
+
+      <div style="margin-bottom:20px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--grey);text-transform:uppercase;margin-bottom:12px;">Items Ordered</div>
+        ${(o.items || []).map(i => `
+          <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+            <img src="${i.image}" alt="${i.name}" style="width:52px;height:62px;object-fit:cover;border-radius:4px;border:1px solid var(--border);flex-shrink:0;">
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:13px;">${i.name}</div>
+              <div style="font-size:11px;color:var(--grey);">Size: ${i.size} · Qty: ${i.quantity}</div>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--gold);">${formatPrice(i.price * i.quantity)}</div>
+          </div>`).join('')}
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--grey);text-transform:uppercase;margin-bottom:12px;">Delivery Address</div>
+        <div style="font-size:13px;color:var(--grey);line-height:1.8;">
+          ${o.customer ? `${o.customer.firstName} ${o.customer.lastName}<br>${o.customer.phone}<br>` : ''}
+          ${o.address ? `${o.address.line1}${o.address.line2 ? ', ' + o.address.line2 : ''}<br>${o.address.city}, ${o.address.district}` : ''}
+        </div>
+      </div>
+
+      <div style="background:var(--bg-3);border-radius:8px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--grey);margin-bottom:8px;"><span>Subtotal</span><span>${formatPrice(o.subtotal)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--grey);margin-bottom:8px;"><span>Delivery</span><span>${o.delivery === 0 ? '<span style="color:var(--success)">FREE</span>' : formatPrice(o.delivery)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);"><span>Total</span><span style="color:var(--gold);">${formatPrice(o.total)}</span></div>
+      </div>
+
+      <div style="margin-top:16px;text-align:center;">
+        <a href="https://wa.me/94706055477?text=${encodeURIComponent('Hi! I need help with order ' + o.id)}" target="_blank" rel="noopener"
+           style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;">
+          Need help? Chat on WhatsApp
+        </a>
+      </div>
+    `;
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeOrderModal = function () {
+    document.getElementById('orderModal').style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
+  document.getElementById('orderModal').addEventListener('click', function (e) {
+    if (e.target === this) closeOrderModal();
+  });
+
+  loadOrders();
+})();
+</script>
+</body>
+</html>

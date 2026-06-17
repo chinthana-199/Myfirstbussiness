@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — KALEEZi</title>
+  <meta name="description" content="Your KALEEZi order has been placed successfully. Thank you!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ── Navbar ───────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">KALEEZ<span>i</span></a>
+    <div class="navbar-links">
+      <a href="shop.html">Shop</a>
+      <a href="orders.html">My Orders</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="nav-icon-btn" id="profileNavBtn" title="Account">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="cart.html" class="nav-icon-btn">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge hidden" id="cartBadgeCount">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+<div id="cartDrawer" style="display:none;"></div>
+<div id="cartOverlay" style="display:none;"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CONFIRMATION
+     ═══════════════════════════════════════════════════════ -->
+<section class="confirm-page">
+  <div class="confirm-card">
+
+    <div class="confirm-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+
+    <h1 class="confirm-title">ORDER CONFIRMED!</h1>
+    <p class="confirm-order-id">Your order ID is <span id="orderId">—</span></p>
+
+    <div class="confirm-steps">
+      <div class="confirm-step">
+        <div class="confirm-step-dot">1</div>
+        <div class="confirm-step-text">
+          <strong>Order Received</strong><br>
+          We've got your order and will confirm it shortly via phone or WhatsApp.
+        </div>
+      </div>
+      <div class="confirm-step">
+        <div class="confirm-step-dot">2</div>
+        <div class="confirm-step-text">
+          <strong>Packed &amp; Dispatched</strong><br>
+          Your tee will be packed and handed to our delivery partner within 1–2 business days.
+        </div>
+      </div>
+      <div class="confirm-step">
+        <div class="confirm-step-dot">3</div>
+        <div class="confirm-step-text">
+          <strong>Delivered to Your Door</strong><br>
+          Island-wide delivery typically takes 2–5 business days. Pay cash on arrival.
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadeInUp 0.5s 0.5s ease both;">
+      <a href="shop.html" class="btn btn-primary">CONTINUE SHOPPING</a>
+      <a href="orders.html" class="btn btn-secondary">VIEW MY ORDERS</a>
+    </div>
+
+    <div style="margin-top:28px;animation:fadeInUp 0.5s 0.6s ease both;">
+      <a href="https://wa.me/94706055477" target="_blank" rel="noopener"
+         style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--grey);transition:color 0.2s;"
+         onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--grey)'">
+        <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.944 9.944 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        Questions? Chat with us on WhatsApp
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Scripts ────────────────────────────────────────────── -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get('id') || '—';
+  document.getElementById('orderId').textContent = orderId;
+})();
+</script>
+</body>
+</html>

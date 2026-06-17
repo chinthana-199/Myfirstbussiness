@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers — KALEEZi Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <span class="admin-logo-text">KALEEZI</span>
+      <span class="admin-badge">ADMIN</span>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Main</div>
+      <a href="index.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="orders.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        Orders
+      </a>
+      <div class="admin-nav-section">Catalogue</div>
+      <a href="products.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Products
+      </a>
+      <div class="admin-nav-section">People</div>
+      <a href="customers.html" class="admin-nav-link active">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Customers
+      </a>
+      <div class="admin-nav-section">Settings</div>
+      <a href="settings.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <a href="../index.html" target="_blank" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View Store
+      </a>
+      <button onclick="adminLogout()" class="admin-nav-link" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;color:var(--admin-error);">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <h1 class="admin-page-title">CUSTOMERS</h1>
+      </div>
+      <div class="admin-header-right">
+        <span id="customerCountLabel" style="font-size:12px;color:var(--admin-muted);"></span>
+        <div class="admin-avatar">A</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="admin-search-bar">
+        <div class="admin-search-wrapper">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="admin-search-input" id="customerSearch" placeholder="Search by name or email…" oninput="renderCustomers()">
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="stats-grid" style="margin-bottom:24px;grid-template-columns:repeat(3,1fr);">
+        <div class="stat-card blue-accent">
+          <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Total Customers</div>
+            <div class="stat-value" id="totalCustomers">0</div>
+          </div>
+        </div>
+        <div class="stat-card gold-accent">
+          <div class="stat-icon gold">
+            <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Total Orders</div>
+            <div class="stat-value" id="totalCustomerOrders">0</div>
+          </div>
+        </div>
+        <div class="stat-card green-accent">
+          <div class="stat-icon green">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.8 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012.68 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.6a16 16 0 006.29 6.29l.97-1.02a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">With Phone No.</div>
+            <div class="stat-value" id="customersWithPhone">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <span class="admin-card-title">ALL CUSTOMERS</span>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Orders</th>
+                <th>Total Spent</th>
+                <th>Member Since</th>
+              </tr>
+            </thead>
+            <tbody id="customersTableBody">
+              <tr><td colspan="6" style="text-align:center;color:var(--admin-muted);padding:40px;">No registered customers yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  if (!isAdminLoggedIn()) window.location.href = 'login.html';
+
+  function toggleSidebar() {
+    document.getElementById('adminSidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('visible');
+  }
+
+  function renderCustomers() {
+    const query = document.getElementById('customerSearch').value.toLowerCase();
+    const allUsers = JSON.parse(localStorage.getItem('kaleezi_users') || '[]').filter(u => !u._ph || true);
+    const orders = JSON.parse(localStorage.getItem('kaleezi_orders') || '[]');
+
+    // Stats
+    document.getElementById('totalCustomers').textContent = allUsers.length;
+    document.getElementById('totalCustomerOrders').textContent = orders.length;
+    document.getElementById('customersWithPhone').textContent = allUsers.filter(u => u.phone).length;
+
+    let users = allUsers;
+    if (query) users = users.filter(u =>
+      (u.name || '').toLowerCase().includes(query) ||
+      (u.email || '').toLowerCase().includes(query)
+    );
+
+    document.getElementById('customerCountLabel').textContent = `${users.length} customer${users.length !== 1 ? 's' : ''}`;
+
+    if (users.length === 0) {
+      document.getElementById('customersTableBody').innerHTML =
+        `<tr><td colspan="6" style="text-align:center;color:var(--admin-muted);padding:40px;">${query ? 'No customers match your search' : 'No registered customers yet'}</td></tr>`;
+      return;
+    }
+
+    document.getElementById('customersTableBody').innerHTML = users.map(u => {
+      const { _ph, ...safeUser } = u;
+      const userOrders = orders.filter(o => o.userId === u.id);
+      const spent = userOrders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + (o.total || 0), 0);
+      const initials = u.name ? u.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() : '?';
+      const joined = u.createdAt ? new Date(u.createdAt).toLocaleDateString('en-LK', { year:'numeric', month:'short', day:'numeric' }) : '—';
+
+      return `<tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;background:var(--admin-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#000;flex-shrink:0;">${initials}</div>
+            <div class="table-name">${u.name || '—'}</div>
+          </div>
+        </td>
+        <td style="color:var(--admin-muted);">${u.email || '—'}</td>
+        <td style="color:var(--admin-muted);">${u.phone || '—'}</td>
+        <td style="text-align:center;font-weight:700;">${userOrders.length}</td>
+        <td style="color:var(--admin-gold);font-weight:700;">${spent > 0 ? 'Rs. ' + spent.toLocaleString('en-LK') : '—'}</td>
+        <td style="color:var(--admin-muted);font-size:12px;">${joined}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  renderCustomers();
+</script>
+</body>
+</html>

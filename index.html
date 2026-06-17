@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KALEEZi — Wear The Statement | Premium Streetwear Sri Lanka</title>
+  <meta name="description" content="KALEEZi is Sri Lanka's premium streetwear brand. Oversized graphic tees crafted for those who dare to stand out. Free delivery over Rs. 5,000. Cash on Delivery available.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ── Announcement Bar ─────────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  FREE DELIVERY ON ORDERS ABOVE RS. 5,000 &nbsp;•&nbsp; CASH ON DELIVERY AVAILABLE
+</div>
+
+<!-- ── Navbar ───────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">KALEEZ<span>i</span></a>
+    <div class="navbar-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="nav-icon-btn" id="profileNavBtn" title="Account">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="orders.html" class="nav-icon-btn" title="My Orders">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+      </a>
+      <button class="nav-icon-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge hidden" id="cartBadgeCount">0</span>
+      </button>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ──────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="#about">About</a>
+  <a href="login.html">Account</a>
+  <a href="orders.html">My Orders</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<!-- ── Cart Drawer ──────────────────────────────────────── -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <h2 class="cart-drawer-title">YOUR CART</h2>
+    <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-drawer-body" id="cartDrawerBody"></div>
+  <div class="cart-drawer-footer" id="cartDrawerFooter"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+
+  <!-- Big background text -->
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;z-index:1;">
+    <span style="font-family:'Bebas Neue',cursive;font-size:clamp(10rem,28vw,26rem);letter-spacing:-5px;color:rgba(255,255,255,0.015);line-height:1;white-space:nowrap;user-select:none;">KALEEZI</span>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-label">Sri Lanka's Bold Streetwear</div>
+    <h1 class="hero-title">
+      WEAR THE<br><span class="gold">STATE</span>MENT
+    </h1>
+    <p class="hero-subtitle">
+      Luxury streetwear crafted for those who dare to stand out.
+      Bold graphics. Premium cotton. Unapologetic style.
+    </p>
+    <div class="hero-actions">
+      <a href="shop.html" class="btn btn-primary btn-lg">SHOP NOW</a>
+      <a href="#featured" class="btn btn-secondary btn-lg">SEE COLLECTION</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     MARQUEE
+     ═══════════════════════════════════════════════════════ -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">WEAR THE STATEMENT</span>
+    <span class="marquee-item">PREMIUM STREETWEAR</span>
+    <span class="marquee-item">MADE IN SRI LANKA</span>
+    <span class="marquee-item">240GSM HEAVYWEIGHT COTTON</span>
+    <span class="marquee-item">OVERSIZED FIT</span>
+    <span class="marquee-item">CASH ON DELIVERY</span>
+    <span class="marquee-item">WEAR THE STATEMENT</span>
+    <span class="marquee-item">PREMIUM STREETWEAR</span>
+    <span class="marquee-item">MADE IN SRI LANKA</span>
+    <span class="marquee-item">240GSM HEAVYWEIGHT COTTON</span>
+    <span class="marquee-item">OVERSIZED FIT</span>
+    <span class="marquee-item">CASH ON DELIVERY</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     FEATURED PRODUCTS
+     ═══════════════════════════════════════════════════════ -->
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-label">Featured Drops</div>
+        <h2 class="section-title">THIS SEASON'S<br>STATEMENT PIECES</h2>
+      </div>
+      <a href="shop.html" class="btn btn-secondary">VIEW ALL</a>
+    </div>
+
+    <div class="products-grid" id="featuredGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FEATURES STRIP
+     ═══════════════════════════════════════════════════════ -->
+<div class="features-strip reveal">
+  <div class="feature-item">
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    </div>
+    <div>
+      <div class="feature-title">Cash on Delivery</div>
+      <div class="feature-desc">Pay when it arrives</div>
+    </div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+    </div>
+    <div>
+      <div class="feature-title">Free Delivery</div>
+      <div class="feature-desc">On orders over Rs. 5,000</div>
+    </div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    </div>
+    <div>
+      <div class="feature-title">Premium Quality</div>
+      <div class="feature-desc">240gsm heavyweight cotton</div>
+    </div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+    <div>
+      <div class="feature-title">Island-Wide Delivery</div>
+      <div class="feature-desc">Delivered across Sri Lanka</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     ABOUT / BRAND STORY
+     ═══════════════════════════════════════════════════════ -->
+<section class="section" id="about" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;" class="reveal">
+      <div>
+        <div class="section-label">The Brand</div>
+        <h2 class="section-title">BORN IN<br><span style="color:var(--gold)">COLOMBO.</span><br>WORN<br>EVERYWHERE.</h2>
+      </div>
+      <div>
+        <p style="font-size:15px;color:var(--grey);line-height:1.9;margin-bottom:24px;">
+          KALEEZi is more than a clothing brand — it's a statement. Born in the streets of Colombo, 
+          we create oversized graphic tees that speak louder than words. Every drop is intentional. 
+          Every design tells a story.
+        </p>
+        <p style="font-size:15px;color:var(--grey);line-height:1.9;margin-bottom:32px;">
+          We use premium 240gsm heavyweight cotton with boxy oversized cuts and drop shoulders — 
+          built for comfort, designed for impact. We don't follow trends. We set them.
+        </p>
+        <div style="display:flex;gap:40px;margin-bottom:32px;">
+          <div>
+            <div style="font-family:'Bebas Neue',cursive;font-size:2.5rem;letter-spacing:2px;color:var(--gold);">6+</div>
+            <div style="font-size:11px;color:var(--grey);letter-spacing:2px;text-transform:uppercase;">Signature Drops</div>
+          </div>
+          <div>
+            <div style="font-family:'Bebas Neue',cursive;font-size:2.5rem;letter-spacing:2px;color:var(--gold);">240</div>
+            <div style="font-size:11px;color:var(--grey);letter-spacing:2px;text-transform:uppercase;">GSM Cotton</div>
+          </div>
+          <div>
+            <div style="font-family:'Bebas Neue',cursive;font-size:2.5rem;letter-spacing:2px;color:var(--gold);">LK</div>
+            <div style="font-size:11px;color:var(--grey);letter-spacing:2px;text-transform:uppercase;">Made In Sri Lanka</div>
+          </div>
+        </div>
+        <a href="shop.html" class="btn btn-primary">SHOP THE DROP</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FULL COLLECTION TEASER
+     ═══════════════════════════════════════════════════════ -->
+<section class="section" id="collection">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:48px;">
+      <div class="section-label">Full Collection</div>
+      <h2 class="section-title">ALL DROPS</h2>
+      <p class="section-sub" style="margin:12px auto 0;">Every tee is a conversation starter. Pick your statement.</p>
+    </div>
+    <div class="products-grid" id="allProductsGrid"></div>
+    <div class="text-center" style="margin-top:40px;">
+      <a href="shop.html" class="btn btn-secondary btn-lg">VIEW FULL SHOP</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CONTACT / WHATSAPP CTA
+     ═══════════════════════════════════════════════════════ -->
+<section class="section-sm" id="contact" style="background:var(--gold);text-align:center;">
+  <div class="container">
+    <div style="color:#000;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:4px;margin-bottom:12px;">GOT QUESTIONS?</div>
+      <h2 style="font-family:'Bebas Neue',cursive;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:3px;margin-bottom:16px;line-height:1;">CHAT WITH US ON WHATSAPP</h2>
+      <p style="font-size:14px;max-width:500px;margin:0 auto 28px;opacity:0.75;line-height:1.7;">
+        Questions about sizing, orders, or custom drops? Hit us up directly.
+        We reply fast.
+      </p>
+      <a href="https://wa.me/94706055477" target="_blank" rel="noopener" class="btn btn-lg"
+         style="background:#000;color:#fff;border-color:#000;font-size:13px;">
+        <svg style="width:18px;height:18px;fill:currentColor;flex-shrink:0;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.944 9.944 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        WHATSAPP US
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════ -->
+<footer class="footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-logo">KALEEZI</div>
+        <p class="footer-brand-desc">Sri Lanka's bold streetwear label. Premium graphic tees for those who wear their story.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/94706055477" target="_blank" class="social-btn" title="WhatsApp">
+            <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.944 9.944 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </a>
+          <a href="mailto:hello@kaleezi.lk" class="social-btn" title="Email">
+            <svg style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <div class="footer-links">
+          <a href="shop.html">All Products</a>
+          <a href="shop.html?cat=oversized">Oversized Tees</a>
+          <a href="shop.html?cat=graphic">Graphic Tees</a>
+          <a href="shop.html">New Arrivals</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Account</div>
+        <div class="footer-links">
+          <a href="login.html">Sign In</a>
+          <a href="login.html?tab=register">Register</a>
+          <a href="orders.html">My Orders</a>
+          <a href="profile.html">Profile</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <a href="https://wa.me/94706055477" class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.8 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012.68 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.6a16 16 0 006.29 6.29l.97-1.02a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +94 70 605 5477
+        </a>
+        <a href="mailto:hello@kaleezi.lk" class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          hello@kaleezi.lk
+        </a>
+        <div class="footer-contact-item" style="cursor:default;">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Colombo, Sri Lanka
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 <span>KALEEZi</span>. All rights reserved.</p>
+      <p class="footer-copy">Crafted with passion in Sri Lanka 🇱🇰</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Scripts ────────────────────────────────────────────── -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+(function () {
+  // Apply site settings
+  const settings = getSiteSettings();
+  document.getElementById('announcementBar').textContent = settings.announcementText;
+
+  // Render featured products (featured: true)
+  function productCardHTML(p, idx) {
+    const badgeMap = { 'NEW': '', 'HOT': 'hot', 'LIMITED': 'limited' };
+    const badgeClass = p.badge ? badgeMap[p.badge] || '' : '';
+    return `
+      <div class="product-card reveal" style="transition-delay:${idx * 0.08}s">
+        <div class="product-card-img-wrap">
+          <img src="${p.image}" alt="${p.name}" class="product-card-img" loading="lazy">
+          ${p.badge ? `<span class="product-badge ${badgeClass}">${p.badge}</span>` : ''}
+          <div class="product-card-actions">
+            <div class="quick-sizes" id="qs-${p.id}">
+              ${p.sizes.map(s => `<button class="quick-size" onclick="selectQuickSize(this,'${p.id}','${s}')">${s}</button>`).join('')}
+            </div>
+            <button class="btn btn-primary btn-sm btn-full" onclick="quickAddToCart(${p.id})">ADD TO CART</button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-name">${p.name}</div>
+          <div class="product-card-price">
+            <span class="price-current">${formatPrice(p.price)}</span>
+            ${p.originalPrice ? `<span class="price-original">${formatPrice(p.originalPrice)}</span><span class="price-save">SAVE ${formatPrice(p.originalPrice - p.price)}</span>` : ''}
+          </div>
+          <a href="product.html?slug=${p.slug}" class="product-card-link">
+            VIEW DETAILS
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>`;
+  }
+
+  const all = getProducts();
+  const featured = all.filter(p => p.featured);
+  document.getElementById('featuredGrid').innerHTML = featured.map((p, i) => productCardHTML(p, i)).join('');
+  document.getElementById('allProductsGrid').innerHTML = all.map((p, i) => productCardHTML(p, i)).join('');
+
+  // Re-init scroll reveal for dynamically added cards
+  initScrollReveal();
+
+  // Quick size selection
+  const selectedSizes = {};
+  window.selectQuickSize = function (btn, productId, size) {
+    document.querySelectorAll(`#qs-${productId} .quick-size`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSizes[productId] = size;
+  };
+
+  window.quickAddToCart = function (productId) {
+    const product = getProductById(productId);
+    const size = selectedSizes[productId];
+    if (product) addToCart(product, size);
+  };
+})();
+</script>
+</body>
+</html>

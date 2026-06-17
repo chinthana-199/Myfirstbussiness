@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — KALEEZi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../admin/css/admin.css">
+  <style>
+    body { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+    .login-wrap { width:100%; max-width:420px; }
+    .login-card { background:var(--admin-card); border:1px solid var(--admin-border); border-radius:12px; padding:44px 40px; box-shadow:0 24px 64px rgba(0,0,0,0.6); }
+    .login-logo { font-family:'Bebas Neue',cursive; font-size:2rem; letter-spacing:6px; color:var(--admin-gold); text-align:center; margin-bottom:6px; }
+    .login-sub { text-align:center; font-size:10px; font-weight:700; letter-spacing:3px; color:var(--admin-muted); text-transform:uppercase; margin-bottom:36px; }
+    .login-error { display:none; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:6px; padding:10px 14px; font-size:12px; color:var(--admin-error); margin-bottom:16px; }
+    .back-link { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--admin-muted); letter-spacing:1px; text-transform:uppercase; text-decoration:none; justify-content:center; margin-top:20px; transition:color 0.2s; }
+    .back-link:hover { color:var(--admin-text); }
+    .back-link svg { width:12px; height:12px; stroke:currentColor; fill:none; stroke-width:2; }
+  </style>
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">KALEEZI</div>
+    <div class="login-sub">Admin Panel</div>
+
+    <form onsubmit="handleAdminLogin(event)">
+      <div class="admin-form-group">
+        <label class="admin-label" for="adminUser">Username</label>
+        <input type="text" id="adminUser" class="admin-input" placeholder="admin" required autocomplete="username">
+      </div>
+      <div class="admin-form-group">
+        <label class="admin-label" for="adminPass">Password</label>
+        <div style="position:relative;">
+          <input type="password" id="adminPass" class="admin-input" placeholder="••••••••" required autocomplete="current-password" style="padding-right:42px;">
+          <button type="button" onclick="togglePwd()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--admin-muted);cursor:pointer;padding:4px;display:flex;align-items:center;">
+            <svg id="eyeIcon" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="login-error" id="loginError">Invalid username or password.</div>
+
+      <button type="submit" class="admin-btn admin-btn-primary admin-btn-lg" id="loginBtn"
+              style="width:100%;margin-top:4px;padding:13px;font-size:12px;letter-spacing:2px;">
+        SIGN IN
+      </button>
+    </form>
+
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to Store
+    </a>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;font-size:11px;color:var(--admin-muted);">
+    Default: <span style="color:var(--admin-gold);">admin</span> / <span style="color:var(--admin-gold);">kaleezi2024</span>
+  </div>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  // If already logged in as admin, redirect
+  if (isAdminLoggedIn()) window.location.href = 'index.html';
+
+  function togglePwd() {
+    const inp = document.getElementById('adminPass');
+    const isText = inp.type === 'text';
+    inp.type = isText ? 'password' : 'text';
+    document.getElementById('eyeIcon').innerHTML = isText
+      ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+      : '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  }
+
+  function handleAdminLogin(e) {
+    e.preventDefault();
+    const username = document.getElementById('adminUser').value.trim();
+    const password = document.getElementById('adminPass').value;
+    const errEl = document.getElementById('loginError');
+    const btn = document.getElementById('loginBtn');
+
+    errEl.style.display = 'none';
+
+    // Hardcoded admin credentials (localStorage-based)
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'kaleezi2024';
+
+    if (username === ADMIN_USER && password === ADMIN_PASS) {
+      const token = 'admin_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      localStorage.setItem('kaleezi_admin_token', token);
+      localStorage.setItem('kaleezi_admin', JSON.stringify({ username, name: 'Administrator' }));
+      btn.textContent = 'REDIRECTING…';
+      setTimeout(() => { window.location.href = 'index.html'; }, 400);
+    } else {
+      errEl.style.display = 'block';
+      document.getElementById('adminPass').value = '';
+      document.getElementById('adminPass').focus();
+    }
+  }
+</script>
+</body>
+</html>

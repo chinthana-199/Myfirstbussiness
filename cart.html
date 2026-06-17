@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — KALEEZi</title>
+  <meta name="description" content="Review your KALEEZi shopping cart and proceed to checkout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ── Announcement Bar ─────────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  FREE DELIVERY ON ORDERS ABOVE RS. 5,000 &nbsp;•&nbsp; CASH ON DELIVERY AVAILABLE
+</div>
+
+<!-- ── Navbar ───────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">KALEEZ<span>i</span></a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="nav-icon-btn" id="profileNavBtn" title="Account">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="orders.html" class="nav-icon-btn" title="My Orders">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+      </a>
+      <a href="cart.html" class="nav-icon-btn active" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge hidden" id="cartBadgeCount">0</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ──────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="login.html">Account</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<!-- Needed for cart.js init (no drawer on this page) -->
+<div id="cartDrawer" style="display:none;"></div>
+<div id="cartOverlay" style="display:none;"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE HEADER
+     ═══════════════════════════════════════════════════════ -->
+<div class="page-header">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    <span>Cart</span>
+  </div>
+  <h1 class="page-header-title">YOUR CART</h1>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CART CONTENT
+     ═══════════════════════════════════════════════════════ -->
+<section class="section" style="padding-top:48px;">
+  <div class="container">
+
+    <!-- Empty state -->
+    <div class="empty-state" id="cartEmpty" style="display:none;">
+      <div class="empty-state-icon">🛒</div>
+      <div class="empty-state-title">YOUR CART IS EMPTY</div>
+      <p class="empty-state-sub">Looks like you haven't added anything yet.</p>
+      <a href="shop.html" class="btn btn-primary">SHOP NOW</a>
+    </div>
+
+    <!-- Cart filled -->
+    <div id="cartFilled" style="display:none;">
+      <div class="cart-page-grid">
+
+        <!-- Left: Items -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+            <h2 style="font-family:'Bebas Neue',cursive;font-size:1.2rem;letter-spacing:2px;" id="cartItemCount"></h2>
+            <button class="btn btn-ghost btn-sm" onclick="confirmClearCart()" style="color:var(--error);font-size:11px;">CLEAR CART</button>
+          </div>
+          <div class="cart-page-items" id="cartPageItems"></div>
+        </div>
+
+        <!-- Right: Summary -->
+        <div>
+          <div class="order-summary-card">
+            <h3 class="order-summary-title">ORDER SUMMARY</h3>
+
+            <div class="summary-line" id="summarySubtotal"><span>Subtotal</span><span>—</span></div>
+            <div class="summary-line" id="summaryDelivery"><span>Delivery</span><span>—</span></div>
+            <div id="freeDeliveryHint" style="display:none;font-size:11px;color:var(--gold);margin-bottom:8px;"></div>
+            <div class="summary-line total" id="summaryTotal"><span>Total</span><span>—</span></div>
+
+            <!-- Promo code -->
+            <div class="promo-row">
+              <input type="text" class="promo-input" id="promoInput" placeholder="PROMO CODE">
+              <button class="btn btn-secondary btn-sm" onclick="applyPromo()">APPLY</button>
+            </div>
+
+            <a href="checkout.html" class="btn btn-primary btn-full btn-lg" style="margin-bottom:10px;">PROCEED TO CHECKOUT</a>
+            <a href="shop.html" class="btn btn-secondary btn-full">CONTINUE SHOPPING</a>
+
+            <!-- Trust badges -->
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--grey);">
+                <svg style="width:14px;height:14px;stroke:var(--success);fill:none;stroke-width:2;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Secure checkout
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--grey);">
+                <svg style="width:14px;height:14px;stroke:var(--success);fill:none;stroke-width:2;flex-shrink:0;" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                Cash on Delivery available
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--grey);">
+                <svg style="width:14px;height:14px;stroke:var(--success);fill:none;stroke-width:2;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg>
+                Free delivery on orders over Rs. 5,000
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-logo">KALEEZI</div>
+        <p class="footer-brand-desc">Sri Lanka's bold streetwear label.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <div class="footer-links">
+          <a href="shop.html">All Products</a>
+          <a href="shop.html?cat=oversized">Oversized Tees</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Account</div>
+        <div class="footer-links">
+          <a href="login.html">Sign In</a>
+          <a href="orders.html">My Orders</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <a href="https://wa.me/94706055477" class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.8 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012.68 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.6a16 16 0 006.29 6.29l.97-1.02a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +94 70 605 5477
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 <span>KALEEZi</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Scripts ────────────────────────────────────────────── -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+(function () {
+  const settings = getSiteSettings();
+  document.getElementById('announcementBar').textContent = settings.announcementText;
+
+  function render() {
+    const cart = getCart();
+    const subtotal = getCartSubtotal();
+    const delivery = subtotal >= settings.freeDeliveryThreshold ? 0 : settings.deliveryFee;
+    const total = subtotal + delivery;
+
+    if (cart.length === 0) {
+      document.getElementById('cartEmpty').style.display = 'flex';
+      document.getElementById('cartFilled').style.display = 'none';
+      return;
+    }
+
+    document.getElementById('cartEmpty').style.display = 'none';
+    document.getElementById('cartFilled').style.display = 'block';
+
+    const count = cart.reduce((s, i) => s + i.quantity, 0);
+    document.getElementById('cartItemCount').textContent = `${count} ITEM${count !== 1 ? 'S' : ''}`;
+
+    document.getElementById('cartPageItems').innerHTML = cart.map(item => `
+      <div class="cart-page-item">
+        <img src="${item.image}" alt="${item.name}" class="cart-page-img">
+        <div class="cart-page-item-body">
+          <div class="cart-page-item-name">${item.name}</div>
+          <div class="cart-page-item-meta">SIZE: ${item.size} &nbsp;·&nbsp; ${formatPrice(item.price)} EACH</div>
+          <div class="cart-page-item-bottom">
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="handleQty(${item.id},'${item.size}',${item.quantity - 1})">−</button>
+              <span class="qty-value">${item.quantity}</span>
+              <button class="qty-btn" onclick="handleQty(${item.id},'${item.size}',${item.quantity + 1})">+</button>
+            </div>
+            <span style="font-weight:800;color:var(--gold);font-size:15px;">${formatPrice(item.price * item.quantity)}</span>
+            <button class="btn btn-ghost btn-sm" onclick="handleRemove(${item.id},'${item.size}')" style="color:var(--error);font-size:11px;">REMOVE</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // Summary
+    document.getElementById('summarySubtotal').innerHTML = `<span>Subtotal</span><span>${formatPrice(subtotal)}</span>`;
+    document.getElementById('summaryDelivery').innerHTML = delivery === 0
+      ? `<span>Delivery</span><span style="color:var(--success);font-weight:700;">FREE</span>`
+      : `<span>Delivery</span><span>${formatPrice(delivery)}</span>`;
+    document.getElementById('summaryTotal').innerHTML = `<span>Total</span><span style="color:var(--gold);">${formatPrice(total)}</span>`;
+
+    const hint = document.getElementById('freeDeliveryHint');
+    if (subtotal < settings.freeDeliveryThreshold) {
+      hint.style.display = 'block';
+      hint.textContent = `Add ${formatPrice(settings.freeDeliveryThreshold - subtotal)} more for free delivery`;
+    } else {
+      hint.style.display = 'none';
+    }
+  }
+
+  window.handleQty = function (id, size, qty) {
+    updateCartQty(id, size, qty);
+    render();
+  };
+
+  window.handleRemove = function (id, size) {
+    removeFromCart(id, size);
+    render();
+  };
+
+  window.confirmClearCart = function () {
+    if (confirm('Remove all items from your cart?')) {
+      clearCart();
+      render();
+    }
+  };
+
+  window.applyPromo = function () {
+    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+    if (!code) return;
+    showToast('Promo codes coming soon!', 'info');
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

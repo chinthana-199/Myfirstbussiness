@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — KALEEZi</title>
+  <meta name="description" content="Complete your KALEEZi order. Fast checkout with Cash on Delivery across Sri Lanka.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ── Announcement Bar ─────────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  FREE DELIVERY ON ORDERS ABOVE RS. 5,000 &nbsp;•&nbsp; CASH ON DELIVERY AVAILABLE
+</div>
+
+<!-- ── Minimal Navbar ───────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">KALEEZ<span>i</span></a>
+    <div class="navbar-links">
+      <a href="shop.html">Shop</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="cart.html" class="nav-icon-btn" title="Back to Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge hidden" id="cartBadgeCount">0</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a>
+</div>
+<div id="cartDrawer" style="display:none;"></div>
+<div id="cartOverlay" style="display:none;"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE HEADER
+     ═══════════════════════════════════════════════════════ -->
+<div class="page-header">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    <a href="cart.html">Cart</a>
+    <svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    <span>Checkout</span>
+  </div>
+  <h1 class="page-header-title">CHECKOUT</h1>
+</div>
+
+<!-- Empty cart redirect -->
+<div id="emptyCartMsg" class="hidden" style="text-align:center;padding:80px 20px;">
+  <h2 style="font-family:'Bebas Neue',cursive;font-size:2rem;letter-spacing:3px;margin-bottom:12px;">YOUR CART IS EMPTY</h2>
+  <a href="shop.html" class="btn btn-primary">SHOP NOW</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CHECKOUT CONTENT
+     ═══════════════════════════════════════════════════════ -->
+<section class="section" id="checkoutSection" style="padding-top:40px;">
+  <div class="container">
+    <div class="checkout-grid">
+
+      <!-- Left: Form -->
+      <div>
+
+        <!-- Contact Info -->
+        <div class="checkout-form-card" style="margin-bottom:20px;">
+          <h2 class="checkout-section-title">CONTACT INFORMATION</h2>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="firstName">First Name *</label>
+              <input type="text" id="firstName" class="form-input" placeholder="Kamal" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lastName">Last Name *</label>
+              <input type="text" id="lastName" class="form-input" placeholder="Perera" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address *</label>
+            <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number *</label>
+            <input type="tel" id="phone" class="form-input" placeholder="+94 7X XXX XXXX" required>
+          </div>
+        </div>
+
+        <!-- Delivery Info -->
+        <div class="checkout-form-card" style="margin-bottom:20px;">
+          <h2 class="checkout-section-title">DELIVERY ADDRESS</h2>
+          <div class="form-group">
+            <label class="form-label" for="addressLine1">Address Line 1 *</label>
+            <input type="text" id="addressLine1" class="form-input" placeholder="No. 12, Main Street" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addressLine2">Address Line 2</label>
+            <input type="text" id="addressLine2" class="form-input" placeholder="Colombo 07 (optional)">
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="city">City *</label>
+              <input type="text" id="city" class="form-input" placeholder="Colombo" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="district">District *</label>
+              <select id="district" class="form-select" required>
+                <option value="">Select district…</option>
+                <option>Colombo</option><option>Gampaha</option><option>Kalutara</option>
+                <option>Kandy</option><option>Matale</option><option>Nuwara Eliya</option>
+                <option>Galle</option><option>Matara</option><option>Hambantota</option>
+                <option>Jaffna</option><option>Kilinochchi</option><option>Mannar</option>
+                <option>Vavuniya</option><option>Mullaitivu</option><option>Batticaloa</option>
+                <option>Ampara</option><option>Trincomalee</option><option>Kurunegala</option>
+                <option>Puttalam</option><option>Anuradhapura</option><option>Polonnaruwa</option>
+                <option>Badulla</option><option>Monaragala</option><option>Ratnapura</option>
+                <option>Kegalle</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="notes">Order Notes (optional)</label>
+            <textarea id="notes" class="form-textarea" placeholder="Any special instructions for your order…"></textarea>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="checkout-form-card">
+          <h2 class="checkout-section-title">PAYMENT METHOD</h2>
+          <div class="payment-options">
+            <label class="payment-option selected" id="codOption">
+              <input type="radio" name="payment" value="cod" checked>
+              <div class="radio-dot"></div>
+              <div class="payment-label">
+                <div class="payment-label-title">Cash on Delivery</div>
+                <div class="payment-label-sub">Pay when your order arrives</div>
+              </div>
+              <span class="payment-icon">💵</span>
+            </label>
+            <label class="payment-option" id="cardOption" style="opacity:0.5;cursor:not-allowed;" title="Coming soon">
+              <input type="radio" name="payment" value="card" disabled>
+              <div class="radio-dot"></div>
+              <div class="payment-label">
+                <div class="payment-label-title">Card Payment <span style="font-size:10px;color:var(--muted);margin-left:6px;">COMING SOON</span></div>
+                <div class="payment-label-sub">Visa / Mastercard</div>
+              </div>
+              <span class="payment-icon">💳</span>
+            </label>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:6px;padding:14px 16px;font-size:12px;color:var(--warning);line-height:1.6;">
+            💡 Payment is collected upon delivery. Please have the exact amount ready.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div>
+        <div class="order-summary-card">
+          <h3 class="order-summary-title">ORDER SUMMARY</h3>
+
+          <div id="checkoutItemsList" style="margin-bottom:16px;"></div>
+
+          <div class="summary-line" id="coSubtotal"><span>Subtotal</span><span></span></div>
+          <div class="summary-line" id="coDelivery"><span>Delivery</span><span></span></div>
+          <div class="summary-line total" id="coTotal"><span>Total</span><span></span></div>
+
+          <button class="btn btn-primary btn-full btn-lg" id="placeOrderBtn" onclick="placeOrder()" style="margin-top:4px;">
+            PLACE ORDER
+          </button>
+
+          <div style="margin-top:14px;text-align:center;font-size:11px;color:var(--muted);line-height:1.6;">
+            By placing your order you agree to our terms and conditions.
+          </div>
+
+          <div style="margin-top:16px;display:flex;justify-content:center;gap:16px;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--grey);">
+              <svg style="width:14px;height:14px;stroke:var(--success);fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Secure
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--grey);">
+              <svg style="width:14px;height:14px;stroke:var(--success);fill:none;stroke-width:2;" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              COD
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--grey);">
+              <svg style="width:14px;height:14px;stroke:var(--success);fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/></svg>
+              Island-wide
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-bottom" style="padding-top:0;border-top:none;">
+      <p class="footer-copy">© 2024 <span>KALEEZi</span>. All rights reserved.</p>
+      <p class="footer-copy">Need help? <a href="https://wa.me/94706055477" style="color:var(--gold);">WhatsApp us</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Scripts ────────────────────────────────────────────── -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+(function () {
+  const settings = getSiteSettings();
+  document.getElementById('announcementBar').textContent = settings.announcementText;
+
+  const cart = getCart();
+  if (cart.length === 0) {
+    document.getElementById('emptyCartMsg').classList.remove('hidden');
+    document.getElementById('checkoutSection').style.display = 'none';
+    updateCartBadge();
+    return;
+  }
+
+  // Pre-fill from logged-in user
+  const user = getCurrentUser();
+  if (user) {
+    if (user.name) {
+      const parts = user.name.split(' ');
+      document.getElementById('firstName').value = parts[0] || '';
+      document.getElementById('lastName').value = parts.slice(1).join(' ') || '';
+    }
+    if (user.email) document.getElementById('email').value = user.email;
+    if (user.phone) document.getElementById('phone').value = user.phone;
+    if (user.address) document.getElementById('addressLine1').value = user.address;
+  }
+
+  // Render order summary items
+  const subtotal = getCartSubtotal();
+  const delivery = subtotal >= settings.freeDeliveryThreshold ? 0 : settings.deliveryFee;
+  const total = subtotal + delivery;
+
+  document.getElementById('checkoutItemsList').innerHTML = cart.map(item => `
+    <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+      <img src="${item.image}" alt="${item.name}" style="width:48px;height:56px;object-fit:cover;border-radius:4px;border:1px solid var(--border);flex-shrink:0;">
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.name}</div>
+        <div style="font-size:11px;color:var(--grey);">Size: ${item.size} · Qty: ${item.quantity}</div>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:var(--gold);flex-shrink:0;">${formatPrice(item.price * item.quantity)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('coSubtotal').innerHTML = `<span>Subtotal</span><span>${formatPrice(subtotal)}</span>`;
+  document.getElementById('coDelivery').innerHTML = delivery === 0
+    ? `<span>Delivery</span><span style="color:var(--success);font-weight:700;">FREE</span>`
+    : `<span>Delivery</span><span>${formatPrice(delivery)}</span>`;
+  document.getElementById('coTotal').innerHTML = `<span>Total</span><span style="color:var(--gold);">${formatPrice(total)}</span>`;
+
+  // Place order
+  window.placeOrder = async function () {
+    // Validate
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const addr1 = document.getElementById('addressLine1').value.trim();
+    const city = document.getElementById('city').value.trim();
+    const district = document.getElementById('district').value;
+
+    if (!firstName || !lastName || !email || !phone || !addr1 || !city || !district) {
+      showToast('Please fill in all required fields', 'error');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showToast('Please enter a valid email address', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('placeOrderBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> PLACING ORDER…';
+
+    const orderData = {
+      userId: user ? user.id : null,
+      customer: { firstName, lastName, email, phone },
+      address: {
+        line1: addr1,
+        line2: document.getElementById('addressLine2').value.trim(),
+        city,
+        district
+      },
+      notes: document.getElementById('notes').value.trim(),
+      items: cart,
+      subtotal,
+      delivery,
+      total,
+      paymentMethod: 'cod'
+    };
+
+    const result = await api.post('/api/orders', orderData);
+
+    if (result.error) {
+      showToast(result.error, 'error');
+      btn.disabled = false;
+      btn.textContent = 'PLACE ORDER';
+      return;
+    }
+
+    clearCart();
+    window.location.href = `order-confirm.html?id=${result.order.id}`;
+  };
+})();
+</script>
+</body>
+</html>

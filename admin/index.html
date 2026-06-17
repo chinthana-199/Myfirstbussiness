@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — KALEEZi Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- ── Sidebar ────────────────────────────────────────── -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <div class="admin-logo">
+        <span class="admin-logo-text">KALEEZI</span>
+      </div>
+      <span class="admin-badge">ADMIN</span>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Main</div>
+      <a href="index.html" class="admin-nav-link active">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="orders.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        Orders
+      </a>
+      <div class="admin-nav-section">Catalogue</div>
+      <a href="products.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Products
+      </a>
+      <div class="admin-nav-section">People</div>
+      <a href="customers.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Customers
+      </a>
+      <div class="admin-nav-section">Settings</div>
+      <a href="settings.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <a href="../index.html" target="_blank" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View Store
+      </a>
+      <button onclick="adminLogout()" class="admin-nav-link" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;color:var(--admin-error);">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main ────────────────────────────────────────────── -->
+  <main class="admin-main">
+
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Toggle menu">☰</button>
+        <h1 class="admin-page-title">DASHBOARD</h1>
+      </div>
+      <div class="admin-header-right">
+        <span class="admin-header-time" id="headerTime"></span>
+        <span class="admin-user-name">Administrator</span>
+        <div class="admin-avatar">A</div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="admin-content">
+
+      <!-- Stats -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card gold-accent">
+          <div class="stat-icon gold">
+            <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Total Orders</div>
+            <div class="stat-value" id="statOrders">0</div>
+            <div class="stat-change" id="statPending"></div>
+          </div>
+        </div>
+        <div class="stat-card green-accent">
+          <div class="stat-icon green">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value" id="statRevenue" style="font-size:1.5rem;">—</div>
+          </div>
+        </div>
+        <div class="stat-card blue-accent">
+          <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Customers</div>
+            <div class="stat-value" id="statCustomers">0</div>
+          </div>
+        </div>
+        <div class="stat-card purple-accent">
+          <div class="stat-icon purple">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Products</div>
+            <div class="stat-value" id="statProducts">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders + Low Stock -->
+      <div class="grid-2">
+
+        <!-- Recent Orders -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title">RECENT ORDERS</span>
+            <a href="orders.html" class="admin-btn admin-btn-secondary admin-btn-sm">View All</a>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody">
+                <tr><td colspan="5" style="text-align:center;color:var(--admin-muted);padding:28px;">No orders yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Low Stock -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title">LOW STOCK ALERT</span>
+            <a href="products.html" class="admin-btn admin-btn-secondary admin-btn-sm">Manage</a>
+          </div>
+          <div class="admin-card-body" id="lowStockBody">
+            <p style="color:var(--admin-muted);font-size:13px;text-align:center;padding:16px;">All products well stocked ✓</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Order Status Chart (visual bars) -->
+      <div class="admin-card" style="margin-top:0;">
+        <div class="admin-card-header">
+          <span class="admin-card-title">ORDER STATUS BREAKDOWN</span>
+        </div>
+        <div class="admin-card-body" id="statusBreakdown">
+          <p style="color:var(--admin-muted);font-size:13px;">No data yet.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  if (!isAdminLoggedIn()) window.location.href = 'login.html';
+
+  // Time
+  function updateTime() {
+    document.getElementById('headerTime').textContent = new Date().toLocaleTimeString('en-LK', { hour:'2-digit', minute:'2-digit' });
+  }
+  updateTime();
+  setInterval(updateTime, 60000);
+
+  // Sidebar toggle
+  function toggleSidebar() {
+    document.getElementById('adminSidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('visible');
+  }
+
+  // Load dashboard data
+  (function () {
+    const orders = JSON.parse(localStorage.getItem('kaleezi_orders') || '[]');
+    const users = JSON.parse(localStorage.getItem('kaleezi_users') || '[]');
+    const products = getProducts();
+
+    // Stats
+    document.getElementById('statOrders').textContent = orders.length;
+    const revenue = orders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + (o.total || 0), 0);
+    document.getElementById('statRevenue').textContent = 'Rs.' + revenue.toLocaleString('en-LK');
+    document.getElementById('statCustomers').textContent = users.length;
+    document.getElementById('statProducts').textContent = products.length;
+
+    const pending = orders.filter(o => o.status === 'pending').length;
+    if (pending > 0) {
+      document.getElementById('statPending').innerHTML = `<span style="color:var(--admin-warning);">▲ ${pending} pending</span>`;
+    }
+
+    // Recent orders (last 5)
+    const recent = [...orders].reverse().slice(0, 5);
+    const tbody = document.getElementById('recentOrdersBody');
+    const statusBadge = s => {
+      const map = { pending:'status-pending', processing:'status-processing', shipped:'status-shipped', delivered:'status-delivered', cancelled:'status-cancelled' };
+      const label = s ? s.charAt(0).toUpperCase()+s.slice(1) : 'Pending';
+      return `<span class="status-badge ${map[s]||'status-pending'}">${label}</span>`;
+    };
+
+    if (recent.length > 0) {
+      tbody.innerHTML = recent.map(o => {
+        const name = o.customer ? `${o.customer.firstName} ${o.customer.lastName}` : 'Guest';
+        const date = new Date(o.createdAt).toLocaleDateString('en-LK', { month:'short', day:'numeric' });
+        return `<tr>
+          <td style="font-weight:700;letter-spacing:0.5px;">${o.id}</td>
+          <td>${name}</td>
+          <td style="color:var(--admin-gold);">Rs. ${(o.total||0).toLocaleString('en-LK')}</td>
+          <td>${statusBadge(o.status)}</td>
+          <td style="color:var(--admin-muted);">${date}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    // Low stock (< 10)
+    const lowStock = products.filter(p => (p.stock || 0) < 10);
+    if (lowStock.length > 0) {
+      document.getElementById('lowStockBody').innerHTML = lowStock.map(p => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--admin-border);">
+          <div>
+            <div style="font-size:13px;font-weight:600;">${p.name}</div>
+            <div style="font-size:11px;color:var(--admin-muted);">Stock: <span style="color:${p.stock<5?'var(--admin-error)':'var(--admin-warning)'};">${p.stock} units</span></div>
+          </div>
+          <a href="products.html" class="admin-btn admin-btn-danger admin-btn-sm">Update</a>
+        </div>`).join('');
+    }
+
+    // Status breakdown
+    const statuses = ['pending','processing','shipped','delivered','cancelled'];
+    const colors = { pending:'var(--admin-warning)', processing:'var(--admin-blue)', shipped:'var(--admin-purple)', delivered:'var(--admin-success)', cancelled:'var(--admin-error)' };
+    const counts = {};
+    statuses.forEach(s => { counts[s] = orders.filter(o => o.status === s).length; });
+    const total = orders.length || 1;
+
+    if (orders.length > 0) {
+      document.getElementById('statusBreakdown').innerHTML = statuses.map(s => {
+        const pct = Math.round((counts[s] / total) * 100);
+        if (counts[s] === 0) return '';
+        return `
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span style="text-transform:capitalize;font-weight:600;">${s}</span>
+              <span style="color:var(--admin-muted);">${counts[s]} &nbsp;(${pct}%)</span>
+            </div>
+            <div style="background:rgba(255,255,255,0.05);border-radius:4px;height:6px;overflow:hidden;">
+              <div style="width:${pct}%;height:100%;background:${colors[s]};border-radius:4px;transition:width 1s ease;"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+  })();
+</script>
+</body>
+</html>

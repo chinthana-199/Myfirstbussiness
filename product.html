@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Product — KALEEZi</title>
+  <meta name="description" id="pageDesc" content="Shop premium graphic tees by KALEEZi. Bold designs, heavyweight cotton, delivered island-wide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ── Announcement Bar ─────────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  FREE DELIVERY ON ORDERS ABOVE RS. 5,000 &nbsp;•&nbsp; CASH ON DELIVERY AVAILABLE
+</div>
+
+<!-- ── Navbar ───────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">KALEEZ<span>i</span></a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="nav-icon-btn" id="profileNavBtn" title="Account">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="orders.html" class="nav-icon-btn" title="My Orders">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+      </a>
+      <button class="nav-icon-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge hidden" id="cartBadgeCount">0</span>
+      </button>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ──────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="index.html#about">About</a>
+  <a href="login.html">Account</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<!-- ── Cart Drawer ──────────────────────────────────────── -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <h2 class="cart-drawer-title">YOUR CART</h2>
+    <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-drawer-body" id="cartDrawerBody"></div>
+  <div class="cart-drawer-footer" id="cartDrawerFooter"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     NOT FOUND STATE
+     ═══════════════════════════════════════════════════════ -->
+<div id="notFound" class="hidden" style="min-height:60vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;padding:40px;">
+  <div style="font-size:4rem;opacity:0.15;">👕</div>
+  <h1 style="font-family:'Bebas Neue',cursive;font-size:3rem;letter-spacing:3px;">PRODUCT NOT FOUND</h1>
+  <p style="color:var(--grey);font-size:14px;">This drop may be sold out or the link is incorrect.</p>
+  <a href="shop.html" class="btn btn-primary">BACK TO SHOP</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PRODUCT CONTENT
+     ═══════════════════════════════════════════════════════ -->
+<div id="productContent" class="hidden">
+  <!-- Breadcrumb -->
+  <div style="padding:20px 40px 0;max-width:1300px;margin:0 auto;">
+    <div class="breadcrumb" style="justify-content:flex-start;">
+      <a href="index.html">Home</a>
+      <svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      <a href="shop.html">Shop</a>
+      <svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      <span id="bcProductName">Product</span>
+    </div>
+  </div>
+
+  <!-- Detail Grid -->
+  <section class="section" style="padding-top:28px;">
+    <div class="container">
+      <div class="product-detail-grid">
+
+        <!-- Left: Image -->
+        <div>
+          <div class="product-detail-img-wrap">
+            <img src="" alt="" class="product-detail-img" id="productImg">
+          </div>
+        </div>
+
+        <!-- Right: Info -->
+        <div>
+          <div id="productBadgeWrap"></div>
+          <h1 class="product-detail-name" id="productName">—</h1>
+
+          <div class="product-detail-price">
+            <span class="price-current" id="productPrice"></span>
+            <span class="price-original" id="productOriginalPrice" style="display:none;"></span>
+            <span class="price-save" id="productSaveBadge" style="display:none;"></span>
+          </div>
+
+          <!-- Size selector -->
+          <div class="size-label">
+            SELECT SIZE
+            <span id="selectedSizeLabel" style="color:var(--gold);font-weight:700;"></span>
+          </div>
+          <div class="size-grid" id="sizeGrid"></div>
+
+          <!-- Quantity -->
+          <div style="margin-bottom:24px;">
+            <div class="size-label" style="margin-bottom:10px;">QUANTITY</div>
+            <div class="qty-controls" style="display:inline-flex;">
+              <button class="qty-btn" id="qtyMinus" onclick="changeQty(-1)">−</button>
+              <span class="qty-value" id="qtyDisplay">1</span>
+              <button class="qty-btn" id="qtyPlus" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="product-detail-actions">
+            <button class="btn btn-primary btn-lg btn-full" id="addToCartBtn" onclick="handleAddToCart()">ADD TO CART</button>
+            <button class="btn btn-secondary btn-lg btn-full" id="buyNowBtn" onclick="handleBuyNow()">BUY NOW</button>
+          </div>
+
+          <!-- Description -->
+          <div class="product-detail-desc" id="productDesc"></div>
+
+          <!-- Meta info -->
+          <div class="product-detail-meta">
+            <div class="meta-row">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              240gsm Premium Heavyweight Cotton
+            </div>
+            <div class="meta-row">
+              <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              Cash on Delivery — Island-Wide
+            </div>
+            <div class="meta-row">
+              <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+              Free Delivery on orders over Rs. 5,000
+            </div>
+            <div class="meta-row">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Secure Checkout
+            </div>
+          </div>
+
+          <!-- WhatsApp enquiry -->
+          <div style="margin-top:20px;">
+            <a id="waLink" href="#" target="_blank" rel="noopener"
+               style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--gold);text-transform:uppercase;transition:opacity 0.2s;"
+               onmouseover="this.style.opacity=0.7" onmouseout="this.style.opacity=1">
+              <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.944 9.944 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+              Enquire via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Related Products ── -->
+  <section class="related-section" id="relatedSection" style="display:none;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-label">You May Also Like</div>
+          <h2 class="section-title">MORE DROPS</h2>
+        </div>
+        <a href="shop.html" class="btn btn-secondary btn-sm">VIEW ALL</a>
+      </div>
+      <div class="products-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-logo">KALEEZI</div>
+        <p class="footer-brand-desc">Sri Lanka's bold streetwear label.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/94706055477" target="_blank" class="social-btn">
+            <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.944 9.944 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <div class="footer-links">
+          <a href="shop.html">All Products</a>
+          <a href="shop.html?cat=oversized">Oversized Tees</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Account</div>
+        <div class="footer-links">
+          <a href="login.html">Sign In</a>
+          <a href="orders.html">My Orders</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <a href="https://wa.me/94706055477" class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.8 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012.68 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.6a16 16 0 006.29 6.29l.97-1.02a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +94 70 605 5477
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 <span>KALEEZi</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Scripts ────────────────────────────────────────────── -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+(function () {
+  const settings = getSiteSettings();
+  document.getElementById('announcementBar').textContent = settings.announcementText;
+
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('slug');
+  const product = slug ? getProductBySlug(slug) : null;
+
+  if (!product) {
+    document.getElementById('notFound').classList.remove('hidden');
+    document.getElementById('notFound').style.display = 'flex';
+    return;
+  }
+
+  // Populate meta
+  document.getElementById('pageTitle').textContent = `${product.name} — KALEEZi`;
+  document.getElementById('pageDesc').content = product.description;
+  document.getElementById('bcProductName').textContent = product.name;
+
+  // Show content
+  document.getElementById('productContent').classList.remove('hidden');
+  document.getElementById('productContent').style.display = 'block';
+
+  // Image
+  const img = document.getElementById('productImg');
+  img.src = product.image;
+  img.alt = product.name;
+
+  // Badge
+  if (product.badge) {
+    const badgeMap = { 'HOT': 'hot', 'LIMITED': 'limited' };
+    const cls = badgeMap[product.badge] || '';
+    document.getElementById('productBadgeWrap').innerHTML =
+      `<span class="product-badge ${cls}" style="margin-bottom:16px;display:inline-flex;">${product.badge}</span>`;
+  }
+
+  // Name & price
+  document.getElementById('productName').textContent = product.name;
+  document.getElementById('productPrice').textContent = formatPrice(product.price);
+  if (product.originalPrice) {
+    const origEl = document.getElementById('productOriginalPrice');
+    const saveEl = document.getElementById('productSaveBadge');
+    origEl.textContent = formatPrice(product.originalPrice);
+    origEl.style.display = 'inline';
+    saveEl.textContent = `SAVE ${formatPrice(product.originalPrice - product.price)}`;
+    saveEl.style.display = 'inline';
+  }
+
+  // Sizes
+  let selectedSize = null;
+  const sizeGrid = document.getElementById('sizeGrid');
+  sizeGrid.innerHTML = product.sizes.map(s => `
+    <button class="size-btn" onclick="selectSize('${s}', this)">${s}</button>
+  `).join('');
+
+  window.selectSize = function (size, btn) {
+    selectedSize = size;
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('selectedSizeLabel').textContent = size;
+  };
+
+  // Quantity
+  let qty = 1;
+  window.changeQty = function (delta) {
+    qty = Math.max(1, qty + delta);
+    document.getElementById('qtyDisplay').textContent = qty;
+  };
+
+  // Add to cart
+  window.handleAddToCart = function () {
+    if (!selectedSize) {
+      showToast('Please select a size', 'error');
+      sizeGrid.style.animation = 'none';
+      setTimeout(() => { sizeGrid.style.animation = ''; }, 10);
+      return;
+    }
+    addToCart(product, selectedSize, qty);
+  };
+
+  // Buy Now
+  window.handleBuyNow = function () {
+    if (!selectedSize) {
+      showToast('Please select a size', 'error');
+      return;
+    }
+    addToCart(product, selectedSize, qty);
+    window.location.href = 'checkout.html';
+  };
+
+  // Description
+  document.getElementById('productDesc').textContent = product.description;
+
+  // WhatsApp enquiry link
+  const msg = encodeURIComponent(`Hi! I'm interested in the ${product.name} tee. Can you help me with ordering?`);
+  document.getElementById('waLink').href = `https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, '')}?text=${msg}`;
+
+  // Related products (same category, exclude current)
+  const related = getProducts().filter(p => p.category === product.category && p.id !== product.id).slice(0, 3);
+  if (related.length > 0) {
+    const relSection = document.getElementById('relatedSection');
+    const relGrid = document.getElementById('relatedGrid');
+    relSection.style.display = 'block';
+    relGrid.innerHTML = related.map(p => `
+      <div class="product-card">
+        <div class="product-card-img-wrap">
+          <img src="${p.image}" alt="${p.name}" class="product-card-img" loading="lazy">
+          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-name">${p.name}</div>
+          <div class="product-card-price">
+            <span class="price-current">${formatPrice(p.price)}</span>
+            ${p.originalPrice ? `<span class="price-original">${formatPrice(p.originalPrice)}</span>` : ''}
+          </div>
+          <a href="product.html?slug=${p.slug}" class="product-card-link">
+            VIEW DETAILS
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>`).join('');
+  }
+})();
+</script>
+</body>
+</html>

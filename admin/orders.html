@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — KALEEZi Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <span class="admin-logo-text">KALEEZI</span>
+      <span class="admin-badge">ADMIN</span>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Main</div>
+      <a href="index.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="orders.html" class="admin-nav-link active">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        Orders
+      </a>
+      <div class="admin-nav-section">Catalogue</div>
+      <a href="products.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Products
+      </a>
+      <div class="admin-nav-section">People</div>
+      <a href="customers.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Customers
+      </a>
+      <div class="admin-nav-section">Settings</div>
+      <a href="settings.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <a href="../index.html" target="_blank" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View Store
+      </a>
+      <button onclick="adminLogout()" class="admin-nav-link" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;color:var(--admin-error);">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <h1 class="admin-page-title">ORDERS</h1>
+      </div>
+      <div class="admin-header-right">
+        <span id="orderCountBadge" style="font-size:12px;color:var(--admin-muted);"></span>
+        <div class="admin-avatar">A</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <!-- Filters -->
+      <div class="admin-search-bar">
+        <div class="admin-search-wrapper">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="admin-search-input" id="orderSearch" placeholder="Search by Order ID or customer…" oninput="renderOrders()">
+        </div>
+        <select class="admin-select" id="statusFilter" style="width:160px;" onchange="renderOrders()">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="processing">Processing</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <span class="admin-card-title">ALL ORDERS</span>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr><td colspan="8" style="text-align:center;color:var(--admin-muted);padding:40px;">No orders yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Order Detail / Status Modal -->
+<div class="admin-modal-overlay hidden" id="orderModal">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <h2 class="admin-modal-title" id="modalOrderId">ORDER DETAILS</h2>
+      <button class="admin-modal-close" onclick="closeOrderModal()">✕</button>
+    </div>
+    <div class="admin-modal-body" id="orderModalBody"></div>
+    <div class="admin-modal-footer">
+      <button class="admin-btn admin-btn-secondary" onclick="closeOrderModal()">Close</button>
+      <button class="admin-btn admin-btn-primary" onclick="saveOrderStatus()">UPDATE STATUS</button>
+    </div>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  if (!isAdminLoggedIn()) window.location.href = 'login.html';
+
+  function toggleSidebar() {
+    document.getElementById('adminSidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('visible');
+  }
+
+  function getOrders() {
+    return JSON.parse(localStorage.getItem('kaleezi_orders') || '[]');
+  }
+
+  function saveOrders(orders) {
+    localStorage.setItem('kaleezi_orders', JSON.stringify(orders));
+  }
+
+  function statusBadge(s) {
+    const map = { pending:'status-pending', processing:'status-processing', shipped:'status-shipped', delivered:'status-delivered', cancelled:'status-cancelled' };
+    const label = s ? s.charAt(0).toUpperCase()+s.slice(1) : 'Pending';
+    return `<span class="status-badge ${map[s]||'status-pending'}">${label}</span>`;
+  }
+
+  function renderOrders() {
+    const query = document.getElementById('orderSearch').value.toLowerCase();
+    const statusF = document.getElementById('statusFilter').value;
+    let orders = getOrders().reverse();
+
+    if (statusF) orders = orders.filter(o => o.status === statusF);
+    if (query) orders = orders.filter(o =>
+      o.id.toLowerCase().includes(query) ||
+      (o.customer && `${o.customer.firstName} ${o.customer.lastName}`.toLowerCase().includes(query)) ||
+      (o.customer && o.customer.email && o.customer.email.toLowerCase().includes(query))
+    );
+
+    document.getElementById('orderCountBadge').textContent = `${orders.length} order${orders.length !== 1 ? 's' : ''}`;
+
+    if (orders.length === 0) {
+      document.getElementById('ordersTableBody').innerHTML =
+        '<tr><td colspan="8" style="text-align:center;color:var(--admin-muted);padding:40px;">No orders found</td></tr>';
+      return;
+    }
+
+    document.getElementById('ordersTableBody').innerHTML = orders.map(o => {
+      const name = o.customer ? `${o.customer.firstName} ${o.customer.lastName}` : 'Guest';
+      const email = o.customer ? `<div class="table-sub">${o.customer.email}</div>` : '';
+      const phone = o.customer ? `<div class="table-sub">${o.customer.phone}</div>` : '';
+      const date = new Date(o.createdAt).toLocaleDateString('en-LK', { year:'numeric', month:'short', day:'numeric' });
+      const itemCount = (o.items || []).reduce((s, i) => s + i.quantity, 0);
+      return `<tr>
+        <td style="font-weight:700;letter-spacing:0.5px;">${o.id}</td>
+        <td><div class="table-name">${name}</div>${email}${phone}</td>
+        <td style="color:var(--admin-muted);">${itemCount} item${itemCount !== 1 ? 's' : ''}</td>
+        <td style="color:var(--admin-gold);font-weight:700;">Rs. ${(o.total||0).toLocaleString('en-LK')}</td>
+        <td style="text-transform:uppercase;font-size:11px;letter-spacing:1px;">${o.paymentMethod || 'COD'}</td>
+        <td>${statusBadge(o.status)}</td>
+        <td style="color:var(--admin-muted);font-size:12px;">${date}</td>
+        <td>
+          <div class="table-actions">
+            <button class="admin-btn admin-btn-secondary admin-btn-sm" onclick="openOrderModal('${o.id}')">View</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  let currentOrderId = null;
+
+  function openOrderModal(orderId) {
+    currentOrderId = orderId;
+    const orders = getOrders();
+    const o = orders.find(x => x.id === orderId);
+    if (!o) return;
+
+    document.getElementById('modalOrderId').textContent = o.id;
+    const date = new Date(o.createdAt).toLocaleDateString('en-LK', { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' });
+
+    document.getElementById('orderModalBody').innerHTML = `
+      <div style="margin-bottom:20px;">
+        <div style="font-size:11px;color:var(--admin-muted);margin-bottom:4px;">ORDER DATE</div>
+        <div style="font-size:13px;">${date}</div>
+      </div>
+      <div style="margin-bottom:20px;">
+        <div style="font-size:11px;color:var(--admin-muted);margin-bottom:8px;">CUSTOMER</div>
+        <div style="font-size:13px;font-weight:600;">${o.customer ? o.customer.firstName + ' ' + o.customer.lastName : 'Guest'}</div>
+        ${o.customer ? `<div style="font-size:12px;color:var(--admin-muted);">${o.customer.email} · ${o.customer.phone}</div>` : ''}
+        ${o.address ? `<div style="font-size:12px;color:var(--admin-muted);margin-top:4px;">${o.address.line1}${o.address.line2?', '+o.address.line2:''}, ${o.address.city}, ${o.address.district}</div>` : ''}
+        ${o.notes ? `<div style="font-size:12px;color:var(--admin-gold);margin-top:6px;">Note: ${o.notes}</div>` : ''}
+      </div>
+      <div style="margin-bottom:20px;">
+        <div style="font-size:11px;color:var(--admin-muted);margin-bottom:8px;">ITEMS</div>
+        ${(o.items||[]).map(i => `
+          <div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--admin-border);align-items:center;">
+            <img src="../${i.image}" style="width:44px;height:52px;object-fit:cover;border-radius:4px;border:1px solid var(--admin-border);">
+            <div style="flex:1;">
+              <div style="font-weight:600;font-size:13px;">${i.name}</div>
+              <div style="font-size:11px;color:var(--admin-muted);">Size: ${i.size} · Qty: ${i.quantity}</div>
+            </div>
+            <div style="font-weight:700;color:var(--admin-gold);">Rs. ${(i.price*i.quantity).toLocaleString('en-LK')}</div>
+          </div>`).join('')}
+        <div style="padding:12px 0;text-align:right;">
+          <div style="font-size:12px;color:var(--admin-muted);">Subtotal: Rs. ${(o.subtotal||0).toLocaleString('en-LK')}</div>
+          <div style="font-size:12px;color:var(--admin-muted);">Delivery: ${o.delivery===0?'FREE':'Rs. '+(o.delivery||0).toLocaleString('en-LK')}</div>
+          <div style="font-size:16px;font-weight:800;color:var(--admin-gold);margin-top:6px;">Total: Rs. ${(o.total||0).toLocaleString('en-LK')}</div>
+        </div>
+      </div>
+      <div class="admin-form-group">
+        <label class="admin-label">Update Order Status</label>
+        <select id="statusSelect" class="admin-select">
+          <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
+          <option value="processing" ${o.status==='processing'?'selected':''}>Processing</option>
+          <option value="shipped" ${o.status==='shipped'?'selected':''}>Shipped</option>
+          <option value="delivered" ${o.status==='delivered'?'selected':''}>Delivered</option>
+          <option value="cancelled" ${o.status==='cancelled'?'selected':''}>Cancelled</option>
+        </select>
+      </div>
+    `;
+    document.getElementById('orderModal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeOrderModal() {
+    document.getElementById('orderModal').classList.add('hidden');
+    document.body.style.overflow = '';
+    currentOrderId = null;
+  }
+
+  function saveOrderStatus() {
+    if (!currentOrderId) return;
+    const newStatus = document.getElementById('statusSelect').value;
+    const orders = getOrders();
+    const idx = orders.findIndex(o => o.id === currentOrderId);
+    if (idx < 0) return;
+    orders[idx].status = newStatus;
+    saveOrders(orders);
+    closeOrderModal();
+    renderOrders();
+  }
+
+  renderOrders();
+</script>
+</body>
+</html>

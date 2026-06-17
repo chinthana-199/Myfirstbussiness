@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — KALEEZi | Premium Streetwear Sri Lanka</title>
+  <meta name="description" content="Shop KALEEZi's full collection of premium oversized graphic tees. Bold designs, heavyweight cotton, delivered island-wide with Cash on Delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ── Announcement Bar ─────────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  FREE DELIVERY ON ORDERS ABOVE RS. 5,000 &nbsp;•&nbsp; CASH ON DELIVERY AVAILABLE
+</div>
+
+<!-- ── Navbar ───────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">KALEEZ<span>i</span></a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="nav-icon-btn" id="profileNavBtn" title="Account">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="orders.html" class="nav-icon-btn" title="My Orders">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+      </a>
+      <button class="nav-icon-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge hidden" id="cartBadgeCount">0</span>
+      </button>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ──────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="index.html#about">About</a>
+  <a href="login.html">Account</a>
+  <a href="orders.html">My Orders</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<!-- ── Cart Drawer ──────────────────────────────────────── -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <h2 class="cart-drawer-title">YOUR CART</h2>
+    <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-drawer-body" id="cartDrawerBody"></div>
+  <div class="cart-drawer-footer" id="cartDrawerFooter"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE HEADER
+     ═══════════════════════════════════════════════════════ -->
+<div class="page-header">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    <span>Shop</span>
+  </div>
+  <h1 class="page-header-title">THE COLLECTION</h1>
+  <p class="page-header-sub" id="shopSubtitle">All Products</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SHOP CONTENT
+     ═══════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+
+    <!-- Filters + Search Row -->
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:36px;">
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-cat="all" onclick="setFilter('all', this)">All Products</button>
+        <button class="filter-btn" data-cat="oversized" onclick="setFilter('oversized', this)">Oversized Tees</button>
+        <button class="filter-btn" data-cat="graphic" onclick="setFilter('graphic', this)">Graphic Tees</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="position:relative;">
+          <svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--grey);fill:none;stroke-width:2;pointer-events:none;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="admin-search-input" id="shopSearch" placeholder="Search products…" style="background:var(--card);border:1px solid var(--border);color:#fff;font-family:'Inter',sans-serif;font-size:13px;padding:10px 16px 10px 38px;border-radius:6px;outline:none;width:220px;transition:border-color 0.2s;" oninput="applyFilters()">
+        </div>
+        <select id="sortSelect" class="admin-select" style="width:160px;padding:10px 36px 10px 14px;font-size:12px;border-radius:6px;" onchange="applyFilters()">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="name-asc">Name: A → Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Count -->
+    <p id="productCount" style="font-size:12px;color:var(--grey);letter-spacing:1px;margin-bottom:24px;"></p>
+
+    <!-- Grid -->
+    <div class="products-grid" id="shopGrid">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state hidden" id="shopEmpty">
+      <div class="empty-state-icon">🔍</div>
+      <div class="empty-state-title">NO PRODUCTS FOUND</div>
+      <p class="empty-state-sub">Try a different filter or search term.</p>
+      <button class="btn btn-secondary" onclick="setFilter('all')">VIEW ALL</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-logo">KALEEZI</div>
+        <p class="footer-brand-desc">Sri Lanka's bold streetwear label. Premium graphic tees for those who wear their story.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/94706055477" target="_blank" class="social-btn" title="WhatsApp">
+            <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.944 9.944 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </a>
+          <a href="mailto:hello@kaleezi.lk" class="social-btn" title="Email">
+            <svg style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <div class="footer-links">
+          <a href="shop.html">All Products</a>
+          <a href="shop.html?cat=oversized">Oversized Tees</a>
+          <a href="shop.html?cat=graphic">Graphic Tees</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Account</div>
+        <div class="footer-links">
+          <a href="login.html">Sign In</a>
+          <a href="orders.html">My Orders</a>
+          <a href="profile.html">Profile</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <a href="https://wa.me/94706055477" class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.8 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012.68 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.6a16 16 0 006.29 6.29l.97-1.02a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +94 70 605 5477
+        </a>
+        <a href="mailto:hello@kaleezi.lk" class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          hello@kaleezi.lk
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 <span>KALEEZi</span>. All rights reserved.</p>
+      <p class="footer-copy">Crafted with passion in Sri Lanka 🇱🇰</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Scripts ────────────────────────────────────────────── -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+(function () {
+  const settings = getSiteSettings();
+  document.getElementById('announcementBar').textContent = settings.announcementText;
+
+  let currentFilter = 'all';
+  const selectedSizes = {};
+
+  // Check for URL param ?cat=
+  const params = new URLSearchParams(window.location.search);
+  const catParam = params.get('cat');
+  if (catParam) {
+    currentFilter = catParam;
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.cat === catParam);
+    });
+  }
+
+  window.setFilter = function (cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    else {
+      const def = document.querySelector(`[data-cat="${cat}"]`);
+      if (def) def.classList.add('active');
+    }
+    applyFilters();
+  };
+
+  window.applyFilters = function () {
+    const query = (document.getElementById('shopSearch').value || '').toLowerCase().trim();
+    const sort = document.getElementById('sortSelect').value;
+    let products = getProducts();
+
+    if (currentFilter !== 'all') {
+      products = products.filter(p => p.category === currentFilter);
+    }
+
+    if (query) {
+      products = products.filter(p =>
+        p.name.toLowerCase().includes(query) ||
+        p.description.toLowerCase().includes(query)
+      );
+    }
+
+    if (sort === 'price-asc') products.sort((a, b) => a.price - b.price);
+    else if (sort === 'price-desc') products.sort((a, b) => b.price - a.price);
+    else if (sort === 'name-asc') products.sort((a, b) => a.name.localeCompare(b.name));
+
+    renderProducts(products);
+  };
+
+  function productCardHTML(p, idx) {
+    const badgeMap = { 'NEW': '', 'HOT': 'hot', 'LIMITED': 'limited' };
+    const badgeClass = p.badge ? (badgeMap[p.badge] || '') : '';
+    return `
+      <div class="product-card reveal" style="transition-delay:${(idx % 3) * 0.07}s">
+        <div class="product-card-img-wrap">
+          <img src="${p.image}" alt="${p.name}" class="product-card-img" loading="lazy">
+          ${p.badge ? `<span class="product-badge ${badgeClass}">${p.badge}</span>` : ''}
+          <div class="product-card-actions">
+            <div class="quick-sizes" id="qs-${p.id}">
+              ${p.sizes.map(s => `<button class="quick-size" onclick="selectQuickSize(this,'${p.id}','${s}')">${s}</button>`).join('')}
+            </div>
+            <button class="btn btn-primary btn-sm btn-full" onclick="quickAddToCart(${p.id})">ADD TO CART</button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-name">${p.name}</div>
+          <div class="product-card-price">
+            <span class="price-current">${formatPrice(p.price)}</span>
+            ${p.originalPrice ? `<span class="price-original">${formatPrice(p.originalPrice)}</span><span class="price-save">SAVE ${formatPrice(p.originalPrice - p.price)}</span>` : ''}
+          </div>
+          <a href="product.html?slug=${p.slug}" class="product-card-link">
+            VIEW DETAILS
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>`;
+  }
+
+  function renderProducts(products) {
+    const grid = document.getElementById('shopGrid');
+    const empty = document.getElementById('shopEmpty');
+    const count = document.getElementById('productCount');
+
+    if (products.length === 0) {
+      grid.innerHTML = '';
+      grid.classList.add('hidden');
+      empty.classList.remove('hidden');
+      count.textContent = '';
+    } else {
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+      grid.innerHTML = products.map((p, i) => productCardHTML(p, i)).join('');
+      count.textContent = `${products.length} product${products.length !== 1 ? 's' : ''}`;
+      initScrollReveal();
+    }
+  }
+
+  window.selectQuickSize = function (btn, productId, size) {
+    document.querySelectorAll(`#qs-${productId} .quick-size`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSizes[productId] = size;
+  };
+
+  window.quickAddToCart = function (productId) {
+    const product = getProductById(productId);
+    const size = selectedSizes[productId];
+    if (product) addToCart(product, size);
+  };
+
+  // Initial render
+  applyFilters();
+})();
+</script>
+</body>
+</html>

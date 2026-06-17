@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — KALEEZi</title>
+  <meta name="description" content="Sign in to your KALEEZi account to track orders and manage your profile.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="cartDrawer" style="display:none;"></div>
+<div id="cartOverlay" style="display:none;"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     AUTH PAGE
+     ═══════════════════════════════════════════════════════ -->
+<div class="auth-page">
+  <div class="auth-bg"></div>
+
+  <div class="auth-card">
+
+    <!-- Back link -->
+    <div style="margin-bottom:20px;">
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--grey);letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;"
+         onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--grey)'">
+        <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Home
+      </a>
+    </div>
+
+    <div class="auth-logo">KALEEZI</div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" id="tabSignIn" onclick="switchTab('signin')" role="tab" aria-selected="true">Sign In</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchTab('register')" role="tab" aria-selected="false">Create Account</button>
+    </div>
+
+    <!-- Sign In Form -->
+    <form class="auth-form active" id="signinForm" onsubmit="handleSignIn(event)">
+      <div class="form-group">
+        <label class="form-label" for="siEmail">Email Address</label>
+        <input type="email" id="siEmail" class="form-input" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="siPassword">Password</label>
+        <div style="position:relative;">
+          <input type="password" id="siPassword" class="form-input" placeholder="Your password" required autocomplete="current-password" style="padding-right:44px;">
+          <button type="button" onclick="togglePwd('siPassword', this)"
+            style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--grey);cursor:pointer;padding:4px;">
+            <svg id="siEyeIcon" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="siError" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--error);margin-bottom:14px;"></div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg" id="siBtn">SIGN IN</button>
+      <div class="auth-divider"><span>or</span></div>
+      <button type="button" class="btn btn-secondary btn-full" onclick="switchTab('register')">CREATE AN ACCOUNT</button>
+    </form>
+
+    <!-- Register Form -->
+    <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label class="form-label" for="regName">Full Name</label>
+        <input type="text" id="regName" class="form-input" placeholder="Kamal Perera" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regEmail">Email Address</label>
+        <input type="email" id="regEmail" class="form-input" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regPhone">Phone Number (optional)</label>
+        <input type="tel" id="regPhone" class="form-input" placeholder="+94 7X XXX XXXX" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regPassword">Password</label>
+        <div style="position:relative;">
+          <input type="password" id="regPassword" class="form-input" placeholder="Minimum 6 characters" required autocomplete="new-password" style="padding-right:44px;" minlength="6">
+          <button type="button" onclick="togglePwd('regPassword', this)"
+            style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--grey);cursor:pointer;padding:4px;">
+            <svg style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="regError" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--error);margin-bottom:14px;"></div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg" id="regBtn">CREATE ACCOUNT</button>
+      <div class="auth-divider"><span>or</span></div>
+      <button type="button" class="btn btn-secondary btn-full" onclick="switchTab('signin')">SIGN IN INSTEAD</button>
+    </form>
+
+  </div>
+</div>
+
+<!-- ── Scripts ────────────────────────────────────────────── -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+(function () {
+  // If already logged in, redirect
+  if (isLoggedIn()) {
+    window.location.href = 'profile.html';
+    return;
+  }
+
+  // Check URL for tab param
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('tab') === 'register') switchTab('register');
+
+  window.switchTab = function (tab) {
+    const isSignin = tab === 'signin';
+    document.getElementById('tabSignIn').classList.toggle('active', isSignin);
+    document.getElementById('tabRegister').classList.toggle('active', !isSignin);
+    document.getElementById('signinForm').classList.toggle('active', isSignin);
+    document.getElementById('registerForm').classList.toggle('active', !isSignin);
+  };
+
+  window.togglePwd = function (inputId, btn) {
+    const inp = document.getElementById(inputId);
+    const isText = inp.type === 'text';
+    inp.type = isText ? 'password' : 'text';
+    btn.querySelector('svg').innerHTML = isText
+      ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+      : '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  };
+
+  window.handleSignIn = async function (e) {
+    e.preventDefault();
+    const errEl = document.getElementById('siError');
+    const btn = document.getElementById('siBtn');
+    errEl.style.display = 'none';
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> SIGNING IN…';
+
+    const result = await api.post('/api/auth/login', {
+      email: document.getElementById('siEmail').value.trim(),
+      password: document.getElementById('siPassword').value
+    });
+
+    if (result.error) {
+      errEl.textContent = result.error;
+      errEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'SIGN IN';
+      return;
+    }
+
+    localStorage.setItem('kaleezi_token', result.token);
+    localStorage.setItem('kaleezi_user', JSON.stringify(result.user));
+    showToast(`Welcome back, ${result.user.name.split(' ')[0]}!`, 'success');
+    setTimeout(() => {
+      const redirect = params.get('redirect') || 'profile.html';
+      window.location.href = redirect;
+    }, 800);
+  };
+
+  window.handleRegister = async function (e) {
+    e.preventDefault();
+    const errEl = document.getElementById('regError');
+    const btn = document.getElementById('regBtn');
+    errEl.style.display = 'none';
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> CREATING ACCOUNT…';
+
+    const result = await api.post('/api/auth/register', {
+      name: document.getElementById('regName').value.trim(),
+      email: document.getElementById('regEmail').value.trim(),
+      phone: document.getElementById('regPhone').value.trim(),
+      password: document.getElementById('regPassword').value
+    });
+
+    if (result.error) {
+      errEl.textContent = result.error;
+      errEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'CREATE ACCOUNT';
+      return;
+    }
+
+    localStorage.setItem('kaleezi_token', result.token);
+    localStorage.setItem('kaleezi_user', JSON.stringify(result.user));
+    showToast('Account created! Welcome to KALEEZi 🎉', 'success');
+    setTimeout(() => { window.location.href = 'profile.html'; }, 800);
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — KALEEZi Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <span class="admin-logo-text">KALEEZI</span>
+      <span class="admin-badge">ADMIN</span>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Main</div>
+      <a href="index.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="orders.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        Orders
+      </a>
+      <div class="admin-nav-section">Catalogue</div>
+      <a href="products.html" class="admin-nav-link active">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Products
+      </a>
+      <div class="admin-nav-section">People</div>
+      <a href="customers.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Customers
+      </a>
+      <div class="admin-nav-section">Settings</div>
+      <a href="settings.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <a href="../index.html" target="_blank" class="admin-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View Store
+      </a>
+      <button onclick="adminLogout()" class="admin-nav-link" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;color:var(--admin-error);">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+        <h1 class="admin-page-title">PRODUCTS</h1>
+      </div>
+      <div class="admin-header-right">
+        <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="resetProducts()" title="Reset to defaults">↺ Reset Defaults</button>
+        <div class="admin-avatar">A</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="admin-search-bar">
+        <div class="admin-search-wrapper">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="admin-search-input" id="productSearch" placeholder="Search products…" oninput="renderTable()">
+        </div>
+        <select class="admin-select" id="categoryFilter" style="width:180px;" onchange="renderTable()">
+          <option value="">All Categories</option>
+          <option value="oversized">Oversized Tees</option>
+          <option value="graphic">Graphic Tees</option>
+        </select>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <span class="admin-card-title">ALL PRODUCTS</span>
+          <span id="productCountLabel" style="font-size:12px;color:var(--admin-muted);"></span>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Original Price</th>
+                <th>Stock</th>
+                <th>Badge</th>
+                <th>Featured</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Edit Product Modal -->
+<div class="admin-modal-overlay hidden" id="editModal">
+  <div class="admin-modal wide">
+    <div class="admin-modal-header">
+      <h2 class="admin-modal-title">EDIT PRODUCT</h2>
+      <button class="admin-modal-close" onclick="closeEditModal()">✕</button>
+    </div>
+    <div class="admin-modal-body">
+      <input type="hidden" id="editId">
+      <div class="admin-form-row">
+        <div class="admin-form-group">
+          <label class="admin-label">Product Name</label>
+          <input type="text" id="editName" class="admin-input">
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Category</label>
+          <select id="editCategory" class="admin-select">
+            <option value="oversized">Oversized Tees</option>
+            <option value="graphic">Graphic Tees</option>
+          </select>
+        </div>
+      </div>
+      <div class="admin-form-row">
+        <div class="admin-form-group">
+          <label class="admin-label">Price (Rs.)</label>
+          <input type="number" id="editPrice" class="admin-input" min="0">
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Original Price (Rs.) — leave blank if no sale</label>
+          <input type="number" id="editOriginalPrice" class="admin-input" min="0" placeholder="e.g. 3000">
+        </div>
+      </div>
+      <div class="admin-form-row">
+        <div class="admin-form-group">
+          <label class="admin-label">Stock Qty</label>
+          <input type="number" id="editStock" class="admin-input" min="0">
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Badge</label>
+          <select id="editBadge" class="admin-select">
+            <option value="">No Badge</option>
+            <option value="NEW">NEW</option>
+            <option value="HOT">HOT</option>
+            <option value="LIMITED">LIMITED</option>
+          </select>
+        </div>
+      </div>
+      <div class="admin-form-group">
+        <label class="admin-label">Description</label>
+        <textarea id="editDescription" class="admin-textarea" style="min-height:120px;"></textarea>
+      </div>
+      <div class="admin-form-group">
+        <label class="admin-label">
+          <input type="checkbox" id="editFeatured" style="margin-right:8px;accent-color:var(--admin-gold);">
+          Show on Homepage (Featured)
+        </label>
+      </div>
+      <div id="editError" style="display:none;color:var(--admin-error);font-size:12px;margin-top:8px;"></div>
+    </div>
+    <div class="admin-modal-footer">
+      <button class="admin-btn admin-btn-secondary" onclick="closeEditModal()">Cancel</button>
+      <button class="admin-btn admin-btn-primary" onclick="saveProduct()">SAVE CHANGES</button>
+    </div>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  if (!isAdminLoggedIn()) window.location.href = 'login.html';
+
+  function toggleSidebar() {
+    document.getElementById('adminSidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('visible');
+  }
+
+  function renderTable() {
+    const query = document.getElementById('productSearch').value.toLowerCase();
+    const cat = document.getElementById('categoryFilter').value;
+    let products = getProducts();
+    if (cat) products = products.filter(p => p.category === cat);
+    if (query) products = products.filter(p => p.name.toLowerCase().includes(query));
+
+    document.getElementById('productCountLabel').textContent = `${products.length} product${products.length !== 1 ? 's' : ''}`;
+
+    const badgeColors = { NEW: 'var(--admin-gold)', HOT: 'var(--admin-error)', LIMITED: 'var(--admin-purple)' };
+
+    document.getElementById('productsTableBody').innerHTML = products.map(p => `
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img src="../${p.image}" alt="${p.name}" class="table-img" onerror="this.style.display='none'">
+            <div>
+              <div class="table-name">${p.name}</div>
+              <div class="table-sub">${p.slug}</div>
+            </div>
+          </div>
+        </td>
+        <td style="text-transform:capitalize;">${p.category}</td>
+        <td style="color:var(--admin-gold);font-weight:700;">Rs. ${p.price.toLocaleString('en-LK')}</td>
+        <td style="color:var(--admin-muted);">${p.originalPrice ? 'Rs. ' + p.originalPrice.toLocaleString('en-LK') : '—'}</td>
+        <td>
+          <span style="color:${(p.stock||0)<10?'var(--admin-error)':'var(--admin-success)'};font-weight:700;">${p.stock ?? '—'}</span>
+        </td>
+        <td>
+          ${p.badge ? `<span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:3px;background:rgba(200,169,110,0.1);color:${badgeColors[p.badge]||'var(--admin-gold)'};">${p.badge}</span>` : '<span style="color:var(--admin-muted);">—</span>'}
+        </td>
+        <td>
+          <span style="color:${p.featured?'var(--admin-success)':'var(--admin-muted)'};font-weight:600;">${p.featured?'✓ Yes':'No'}</span>
+        </td>
+        <td>
+          <div class="table-actions">
+            <button class="admin-btn admin-btn-secondary admin-btn-sm" onclick="openEditModal(${p.id})">Edit</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  let editingProduct = null;
+
+  function openEditModal(id) {
+    const p = getProductById(id);
+    if (!p) return;
+    editingProduct = p;
+    document.getElementById('editId').value = p.id;
+    document.getElementById('editName').value = p.name;
+    document.getElementById('editCategory').value = p.category;
+    document.getElementById('editPrice').value = p.price;
+    document.getElementById('editOriginalPrice').value = p.originalPrice || '';
+    document.getElementById('editStock').value = p.stock ?? 0;
+    document.getElementById('editBadge').value = p.badge || '';
+    document.getElementById('editDescription').value = p.description || '';
+    document.getElementById('editFeatured').checked = !!p.featured;
+    document.getElementById('editError').style.display = 'none';
+    document.getElementById('editModal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeEditModal() {
+    document.getElementById('editModal').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function saveProduct() {
+    const id = parseInt(document.getElementById('editId').value);
+    const price = parseFloat(document.getElementById('editPrice').value);
+    const origPrice = document.getElementById('editOriginalPrice').value;
+
+    if (!document.getElementById('editName').value.trim()) {
+      document.getElementById('editError').textContent = 'Product name is required.';
+      document.getElementById('editError').style.display = 'block';
+      return;
+    }
+    if (isNaN(price) || price < 0) {
+      document.getElementById('editError').textContent = 'Please enter a valid price.';
+      document.getElementById('editError').style.display = 'block';
+      return;
+    }
+
+    let products = getProducts();
+    const idx = products.findIndex(p => p.id === id);
+    if (idx < 0) return;
+
+    products[idx] = {
+      ...products[idx],
+      name: document.getElementById('editName').value.trim(),
+      category: document.getElementById('editCategory').value,
+      price,
+      originalPrice: origPrice ? parseFloat(origPrice) : null,
+      stock: parseInt(document.getElementById('editStock').value) || 0,
+      badge: document.getElementById('editBadge').value,
+      description: document.getElementById('editDescription').value.trim(),
+      featured: document.getElementById('editFeatured').checked
+    };
+
+    localStorage.setItem('kaleezi_products', JSON.stringify(products));
+    closeEditModal();
+    renderTable();
+
+    // Show success
+    const toast = document.createElement('div');
+    toast.className = 'admin-btn admin-btn-success';
+    toast.style.cssText = 'position:fixed;top:80px;right:24px;z-index:9999;animation:none;pointer-events:none;';
+    toast.textContent = '✓ Product saved!';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2500);
+  }
+
+  function resetProducts() {
+    if (!confirm('Reset all products to defaults? Any manual edits will be lost.')) return;
+    localStorage.removeItem('kaleezi_products');
+    renderTable();
+  }
+
+  renderTable();
+</script>
+</body>
+</html>

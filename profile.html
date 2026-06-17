@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — KALEEZi</title>
+  <meta name="description" content="Manage your KALEEZi account profile, personal information, and delivery address.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ── Announcement Bar ─────────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  FREE DELIVERY ON ORDERS ABOVE RS. 5,000 &nbsp;•&nbsp; CASH ON DELIVERY AVAILABLE
+</div>
+
+<!-- ── Navbar ───────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">KALEEZ<span>i</span></a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="profile.html" class="nav-icon-btn active" id="profileNavBtn" title="Profile">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="cart.html" class="nav-icon-btn">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge hidden" id="cartBadgeCount">0</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="shop.html">Shop</a>
+  <a href="orders.html">My Orders</a><a href="cart.html">Cart</a>
+</div>
+<div id="cartDrawer" style="display:none;"></div>
+<div id="cartOverlay" style="display:none;"></div>
+
+<!-- ── Page Header ──────────────────────────────────────── -->
+<div class="page-header">
+  <h1 class="page-header-title">MY ACCOUNT</h1>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     ACCOUNT GRID
+     ═══════════════════════════════════════════════════════ -->
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="account-grid">
+
+      <!-- Sidebar -->
+      <div class="account-sidebar">
+        <div class="account-sidebar-user">
+          <div class="account-avatar" id="userAvatar">K</div>
+          <div class="account-name" id="userName">—</div>
+          <div class="account-email" id="userEmail">—</div>
+        </div>
+        <nav class="account-nav">
+          <a href="profile.html" class="account-nav-link active">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Profile
+          </a>
+          <a href="orders.html" class="account-nav-link">
+            <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            My Orders
+          </a>
+          <button class="account-nav-link" onclick="handleLogout()" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;color:var(--error);">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </button>
+        </nav>
+      </div>
+
+      <!-- Profile card -->
+      <div>
+        <div class="account-card">
+          <div class="account-card-header">
+            <h2 class="account-card-title">PROFILE INFORMATION</h2>
+          </div>
+          <div class="account-card-body">
+            <form onsubmit="saveProfile(event)">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="profileName">Full Name</label>
+                  <input type="text" id="profileName" class="form-input" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profilePhone">Phone Number</label>
+                  <input type="tel" id="profilePhone" class="form-input" placeholder="+94 7X XXX XXXX">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profileEmail">Email Address</label>
+                <input type="email" id="profileEmail" class="form-input" disabled style="opacity:0.5;cursor:not-allowed;">
+                <div class="form-hint">Email cannot be changed.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profileAddress">Default Delivery Address</label>
+                <textarea id="profileAddress" class="form-textarea" placeholder="No. 12, Main Street, Colombo 07" style="min-height:80px;"></textarea>
+              </div>
+
+              <div id="profileError" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--error);margin-bottom:14px;"></div>
+              <div id="profileSuccess" style="display:none;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--success);margin-bottom:14px;">
+                ✓ Profile updated successfully!
+              </div>
+
+              <div style="display:flex;gap:10px;">
+                <button type="submit" class="btn btn-primary" id="saveProfileBtn">SAVE CHANGES</button>
+                <button type="button" class="btn btn-secondary" onclick="loadProfile()">CANCEL</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Member since card -->
+        <div class="account-card" style="margin-top:20px;">
+          <div class="account-card-body" style="padding:20px 28px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--grey);text-transform:uppercase;margin-bottom:4px;">Member Since</div>
+                <div style="font-family:'Bebas Neue',cursive;font-size:1.2rem;letter-spacing:2px;" id="memberSince">—</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--grey);text-transform:uppercase;margin-bottom:4px;">Total Orders</div>
+                <div style="font-family:'Bebas Neue',cursive;font-size:1.2rem;letter-spacing:2px;" id="totalOrders">—</div>
+              </div>
+              <a href="shop.html" class="btn btn-secondary btn-sm">SHOP NOW</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <p class="footer-copy">© 2024 <span>KALEEZi</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Scripts ────────────────────────────────────────────── -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+(function () {
+  if (!isLoggedIn()) {
+    window.location.href = 'login.html?redirect=profile.html';
+    return;
+  }
+
+  const settings = getSiteSettings();
+  document.getElementById('announcementBar').textContent = settings.announcementText;
+
+  window.loadProfile = function () {
+    const user = getCurrentUser();
+    if (!user) return;
+    const initials = user.name ? user.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() : 'K';
+    document.getElementById('userAvatar').textContent = initials;
+    document.getElementById('userName').textContent = user.name || '—';
+    document.getElementById('userEmail').textContent = user.email || '—';
+    document.getElementById('profileName').value = user.name || '';
+    document.getElementById('profileEmail').value = user.email || '';
+    document.getElementById('profilePhone').value = user.phone || '';
+    document.getElementById('profileAddress').value = user.address || '';
+
+    if (user.createdAt) {
+      const d = new Date(user.createdAt);
+      document.getElementById('memberSince').textContent = d.toLocaleDateString('en-LK', { year: 'numeric', month: 'long' });
+    }
+
+    // Count orders
+    const orders = JSON.parse(localStorage.getItem('kaleezi_orders') || '[]');
+    const userOrders = orders.filter(o => o.userId === user.id);
+    document.getElementById('totalOrders').textContent = userOrders.length;
+  };
+
+  window.saveProfile = async function (e) {
+    e.preventDefault();
+    const errEl = document.getElementById('profileError');
+    const successEl = document.getElementById('profileSuccess');
+    const btn = document.getElementById('saveProfileBtn');
+    errEl.style.display = 'none';
+    successEl.style.display = 'none';
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> SAVING…';
+
+    const result = await api.put('/api/auth/profile', {
+      name: document.getElementById('profileName').value.trim(),
+      phone: document.getElementById('profilePhone').value.trim(),
+      address: document.getElementById('profileAddress').value.trim()
+    });
+
+    if (result.error) {
+      errEl.textContent = result.error;
+      errEl.style.display = 'block';
+    } else {
+      successEl.style.display = 'block';
+      loadProfile();
+    }
+    btn.disabled = false;
+    btn.textContent = 'SAVE CHANGES';
+  };
+
+  window.handleLogout = function () {
+    if (confirm('Sign out of your account?')) logout();
+  };
+
+  loadProfile();
+})();
+</script>
+</body>
+</html>
